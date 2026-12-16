@@ -25,10 +25,8 @@
 \newcommand{\cB}{\mathcal{B}}
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cM}{\mathcal{M}}
-\newcommand{\cO}{\Omega}
 \DeclareMathOperator{\Sp}{Sp}
 \DeclareMathOperator{\Ran}{Ran}
-\DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 
@@ -40,11 +38,11 @@
 \maketitle
 
 \begin{abstract}
-We resolve the questions posed in Problem 1.8 of the 2016 American Institute of Mathematics (AIM) problem list on Crouzeix's conjecture for regions $\Omega = \bigsqcup_{j=1}^m D(c_j, r_j)$ consisting of $m \ge 2$ pairwise disjoint open disks ($\lvert c_i - c_j \rvert > r_i + r_j$). First, we derive an exact Schwarz-reflection formula for the conjugate Cauchy transform $g(z) = \mathcal{C}_\Omega(\bar{f}, z)$ on $\Omega$ and determine the sharp Cauchy-transform constant
+We investigate Problem 1.8 of the 2016 American Institute of Mathematics (AIM) problem list on Crouzeix's conjecture, which asks how the double-layer inequality $\|f(A) + g(A)^*\| \le 2 + \delta$ relates to $\|f(A)\|$ on a union of disjoint regions and what the optimal functions $f$ are, particularly on two disjoint disks. We establish four main results combining general disjoint-region bounds with exact closed-form determinations on pairwise disjoint open disks $\Omega = \bigsqcup_{j=1}^m D(c_j, r_j)$ ($m \ge 2$, $\lvert c_i - c_j \rvert > r_i + r_j$). First, on disjoint disks we derive an exact Schwarz-reflection formula for the conjugate Cauchy transform $g(z) = \mathcal{C}_\Omega(\bar{f}, z)$ and determine the sharp Cauchy-transform constant
 \[
 c_1(\Omega) = 1 + \max_{1 \le i \le m} \max_{z \in \partial D_i} \sum_{j \neq i} \frac{2\rho_j(z)}{1 + \sqrt{1 - \rho_j(z)^2}}, \qquad \rho_j(z) = \frac{r_j}{\lvert z - c_j \rvert},
 \]
-which simplifies for $m=2$ to $1 + 2\rho/(1 + \sqrt{1 - \rho^2})$ with $\rho = \max(r_1, r_2)/(\lvert c_1 - c_2 \rvert - \min(r_1, r_2))$ and strictly improves the Crouzeix and Greenbaum double-layer total-variation bound for every configuration of $m \ge 2$ disjoint disks. Second, we clarify the exact relationship between the double-layer inequality $\|f(A) + g(A)^*\| \le 2 + \delta$ and $\|f(A)\|$: on $\Omega_a = D(-a,1) \sqcup D(a,1)$ ($a > 1$), an explicit piecewise Mobius function $f_{\mathrm{ker}}$ annihilates $f(A) + g(A)^*$ identically at a normal matrix while maintaining $\|f_{\mathrm{ker}}(A)\| = 2a - \sqrt{4a^2 - 1} > 0$, ruling out any pointwise reverse bound; globally, we combine our exact $c_1(\Omega)$ with Crouzeix and Greenbaum (2019, 2026) and Lorist and Schwenninger (2026), and evaluate the canonical excess $\delta(A(a,t),\Omega_a)$ in closed form via a complete elliptic integral, proving $\lim_{a\to\infty}\lim_{t\to\infty} K(A(a,t),\Omega_a)/(2 + \delta(A(a,t),\Omega_a)) = 1$. Third, for any Hilbert-space operator $A \in \mathcal{B}(H)$ with spectrum in $D_1 \sqcup D_2$ and Riesz spectral subspaces $\mathcal{M}_1, \mathcal{M}_2$ at Friedrichs angle $\theta \in (0, \pi/2]$ ($t = \cot\theta$), we prove a sharp two-sided spectral-constant sandwich in terms of $K_j = K(A|_{\mathcal{M}_j}, D_j)$, attained with equality in $\mathbb{C}^4$ for every $K_1, K_2 \ge 1$ and $\theta \in (0, \pi/2]$, with contractive rigidity $K(A, D_1 \sqcup D_2) = \cot(\theta/2)$ whenever $K_1 = K_2 = 1$. Fourth, we classify optimal functions: for any $A \in \mathbb{C}^{d \times d}$ with minimal-polynomial degrees $\mu_j \le d_j$ on $D_j$, $K(A, \Omega)$ is attained by a piecewise finite Blaschke product of degree at most $\mu_j - 1$ on $D_j$, and on $3 \times 3$ matrices with a $2 \times 2$ Jordan block coupled to a $1 \times 1$ block we uncover a sharp phase dichotomy: eigenvector coupling exhibits a first-order phase transition from a degree-1 Blaschke extremal to the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ at $t_c = 4\sqrt{(19\sqrt{19} - 82)/15}$, whereas generalized-eigenvector coupling keeps the optimal function strictly non-constant for all $t \ge 0$ with asymptotic slope $\sqrt{71 + 8\sqrt{2}}/4 > 2$. All algebraic identities, interval bounds, and critical constants are independently certified by exact-arithmetic Python/FLINT scripts, 60-digit mpmath quadrature, adversarial tests, and a Lean 4.36.0 \texttt{Init}-only formalization.
+which simplifies for $m = 2$ to $1 + 2\rho/(1 + \sqrt{1 - \rho^2})$ with $\rho = \max(r_1, r_2)/(\lvert c_1 - c_2 \rvert - \min(r_1, r_2))$ and strictly improves Crouzeix and Greenbaum's total-variation bound for every configuration of $m \ge 2$ disjoint disks. Second, for general bounded open regions with finitely many rectifiable boundary components, we give completely self-contained proofs of both the unshifted and shifted Palencia-type transfers and the sharp power-iteration transfer $K(A, \Omega) \le \max(\rho, 1 + \sqrt{\rho/2})$ ($\rho = 2 + \delta_{\mathrm{signed}}$) in arbitrary Hilbert spaces; on $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ ($a > 1$) we separate the unshifted excess $\delta_{\mathrm{opt}}$, the signed excess $\delta_{\mathrm{signed}}$, and the negative-part excess $\delta_-$, proving at the normal matrix $A(a, 0) = \mathrm{diag}(-a, a)$ the strict chain $0 = \delta_{\mathrm{signed}} < \delta_{\mathrm{opt}} = 2(2a - \sqrt{4a^2 - 1}) < \delta_- = \frac{4}{\pi}\arcsin(1/(2a))$, proving exact coincidence $\delta_{\mathrm{signed}} = \delta_-$ for all $t \ge \sqrt{2a + 1}/a$, evaluating $\delta_{\mathrm{signed}}(A(a, t), \Omega_a)$ via a complete elliptic integral, and proving asymptotic sharpness of both $2 + \delta_{\mathrm{opt}}$ (for every fixed $a > 1$) and $2 + \delta_{\mathrm{signed}}$ (as $t \to \infty$ then $a \to \infty$). Third, for any Hilbert-space operator $A \in \mathcal{B}(H)$ with spectrum in any two disjoint bounded regions $\Omega_1 \sqcup \Omega_2$ and Riesz subspaces $\mathcal{M}_1, \mathcal{M}_2$ at Friedrichs angle $\theta \in (0, \pi/2]$ ($t = \cot\theta$), we prove a sharp two-sided sandwich $\max(K_1, K_2, t + \sqrt{1 + t^2}) \le K(A, \Omega_1 \sqcup \Omega_2) \le M(K_1, K_2; t)$, showing on disjoint disks that both the upper bound (in $\mathbb{C}^4$) and the lower bound (in $\mathbb{C}^6$) are attained with exact equality for every $K_1, K_2 \ge 1$ and $\theta \in (0, \pi/2]$, with contractive rigidity $K(A, \Omega_1 \sqcup \Omega_2) = \cot(\theta/2)$ whenever $K_1 = K_2 = 1$. Fourth, after recalling the classical Pick-Nevanlinna reduction to piecewise finite Blaschke products of degree at most $\mu_j - 1$ on $D_j$, we analyze the two canonical $3 \times 3$ couplings of a $2 \times 2$ numerical-range Jordan block to a $1 \times 1$ block and prove a sharp phase dichotomy: eigenvector coupling exhibits a first-order phase transition from degree-1 Blaschke extremals to the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ at $t_c = 4\sqrt{(19\sqrt{19} - 82)/15}$ (coexistence parameter $\alpha_c \approx 0.219120$), whereas generalized-eigenvector coupling keeps every optimal function a strictly non-constant degree-1 Blaschke product for all $t \ge 0$ with asymptotic slope $\sqrt{71 + 8\sqrt{2}}/4 > 2$. All algebraic identities, interval bounds, and critical constants are independently verified by exact-arithmetic Python/FLINT scripts, 60-digit mpmath quadrature, adversarial tests, and a Lean 4.36.0 \texttt{Init}-only formalization of the supporting algebraic certificates.
 \end{abstract}
 
 \section{Introduction}
@@ -65,28 +63,28 @@ where $s$ is arclength along $\partial\Omega$ and the self-adjoint double-layer 
 \label{eq:def-mu}
 \mu(\sigma(s), A) := \frac{1}{2\pi i}\Bigl(\sigma'(s)(\sigma(s)I - A)^{-1} - \overline{\sigma'(s)}(\overline{\sigma(s)}I - A^*)^{-1}\Bigr).
 \end{equation}
-By the Cauchy integral formula, $S(f, z) = f(z) + \overline{g(z)}$ on $\Omega$ and $S(f, A) = f(A) + g(A)^*$ \cite{CG2019}. When $\Omega$ is convex and contains the numerical range $W(A)$, the kernel $\mu(\sigma, A)$ is positive semidefinite along $\partial\Omega$, whence $\|f(A) + g(A)^*\| \le 2\|f\|_{\infty, \Omega}$ and $W(A)$ is a $2$-spectral set for $A$, a landmark conjecture of Crouzeix \cite{Crouzeix2004,Crouzeix2007} recently resolved by Lorist and Schwenninger \cite{LS2026} (building on \cite{CP2017} and Jin \cite{Jin2026}). For non-convex or multiply connected regions $\Omega$, Crouzeix and Greenbaum \cite{CG2019,CG2026} analyzed annular regions and convex domains with circular cutouts by bounding the negative part of $\mu(\sigma, A)$.
+By the Cauchy integral formula, $S(f, z) = f(z) + \overline{g(z)}$ on $\Omega$ and $S(f, A) = f(A) + g(A)^*$ \cite{CG2019}. When $\Omega$ is convex and contains the numerical range $W(A)$, the kernel $\mu(\sigma, A)$ is positive semidefinite along $\partial\Omega$, whence $\|f(A) + g(A)^*\| \le 2\|f\|_{\infty, \Omega}$ and $W(A)$ is a $2$-spectral set for $A$, a conjecture of Crouzeix \cite{Crouzeix2004,Crouzeix2007} whose Hilbert-space proof via power iteration of the double-layer kernel was recently established by Lorist and Schwenninger \cite{LS2026} (see also \cite{CP2017,CG2026,Jin2026}). For multiply connected regions, Crouzeix and Greenbaum \cite{CG2019,CG2026} and Greenbaum \cite{Greenbaum2023} studied annular regions and convex domains with circular cutouts by controlling the negative spectrum of $\mu(\sigma, A)$, while Greenbaum and Wellen \cite{GW2024} compared $K$-spectral set bounds across operator families.
 
 At the 2016 AIM workshop on Crouzeix's conjecture, Problem 1.8 of the open problem list \cite{AIM2016} asked:
 \begin{quote}
 \emph{``What if $\Omega$ consists of a union of disjoint regions? It still holds that $\|f(A) + g(A)^*\| \le 2 + \delta$, but how is this related to $\|f(A)\|$? What is the optimal $f$, like in the case of the union of two disks?''}
 \end{quote}
-Unlike connected domains, a union of $m \ge 2$ pairwise disjoint open disks
+When $\Omega$ is a union of $m \ge 2$ disjoint bounded open regions $\Omega = \bigsqcup_{j=1}^m \Omega_j$ with pairwise disjoint closures $\overline{\Omega_i} \cap \overline{\Omega_j} = \emptyset$, the algebra $\cA(\overline{\Omega})$ splits as the direct product $\prod_{j=1}^m \cA(\overline{\Omega_j})$ by Runge's theorem, so $f_j := f|_{\overline{\Omega_j}}$ can be chosen independently on each component. In the central geometric model of $m \ge 2$ pairwise disjoint open disks,
 \begin{equation}
 \label{eq:omega-disks}
 \Omega = \bigsqcup_{j=1}^m D_j, \qquad D_j = D(c_j, r_j), \qquad r_j > 0, \qquad \lvert c_i - c_j \rvert > r_i + r_j \quad (i \neq j),
 \end{equation}
-has disconnected spectrum and completely independent boundary values on its components: by Runge's theorem, $\cA(\overline{\Omega}) \cong \prod_{j=1}^m \cA(\overline{D_j})$, so $f_j := f|_{\overline{D_j}}$ can be chosen freely on each disk. Despite extensive progress on annuli and cutouts \cite{CG2019,Greenbaum2023,CG2026}, disjoint unions of disks have remained unanalyzed in the literature, leaving open the exact Cauchy-transform constant $c_1(\Omega)$, the exact relation between $\|f(A) + g(A)^*\| \le 2 + \delta$ and $\|f(A)\|$, the dependence of $K(A, \Omega)$ on the Riesz spectral subspaces, and the structure of optimal functions $f$.
+explicit conformal symmetry makes it possible to evaluate the Cauchy transform, the double-layer excesses, and the optimal extremal functions in closed form.
 
-This paper provides a complete answer to AIM Problem 1.8 for unions of disjoint disks through four main theorems:
+Our main contributions address the subquestions of AIM Problem 1.8 at both the general disjoint-region level and the exact disjoint-disk level:
 \begin{enumerate}[label=(\arabic*), leftmargin=2.2em]
-\item \textbf{Exact Cauchy-transform formula and sharp $c_1(\Omega)$ (Theorem~\ref{thm:c1}).} For any $m \ge 2$ pairwise disjoint disks \eqref{eq:omega-disks}, $g(z)$ admits an exact closed-form Schwarz-reflection representation, yielding an exact formula for $c_1(\Omega) = \sup_{\|f\|_\infty \le 1}\|g\|_{\infty, \Omega}$ that strictly improves the Crouzeix and Greenbaum total-variation bound $c_1^{\mathrm{CG}}(\Omega)$ for every disjoint-disk configuration.
-\item \textbf{Relation between $\|f(A)+g(A)^*\| \le 2+\delta$ and $\|f(A)\|$ (Theorem~\ref{thm:delta}).} We prove that no pointwise lower bound on $\|f(A)+g(A)^*\|$ in terms of $\|f(A)\|$ can exist on disjoint disks because an explicit piecewise Mobius function $f_{\mathrm{ker}}$ annihilates $f(A)+g(A)^*$ at a normal matrix while keeping $\|f_{\mathrm{ker}}(A)\| > 0$. Globally, we establish sharpened Crouzeix and Palencia / Lorist and Schwenninger transfer inequalities, prove an exact non-asymptotic formula for $2 + \delta(A(a,t), \Omega_a)$ via the complete elliptic integral $\mathbf{K}$, and show that the transfer $K \le 2 + \delta$ is asymptotically sharp as $t \to \infty$ followed by $a \to \infty$.
-\item \textbf{Sharp Friedrichs-angle spectral sandwich (Theorem~\ref{thm:friedrichs}).} For any $A \in \cB(H)$ with $\Sp(A) \subset D_1 \sqcup D_2$ and nonzero Riesz spectral subspaces $\cM_1, \cM_2$ at Friedrichs angle $\theta \in (0, \pi/2]$ ($t = \cot\theta$), we prove tight two-sided bounds on $K(A, D_1 \sqcup D_2)$ in terms of $K_j = K(A|_{\cM_j}, D_j)$ and $t$, attained with exact equality in $\C^4$ for all $K_1, K_2 \ge 1$ and $\theta \in (0, \pi/2]$, together with contractive rigidity $K(A, D_1 \sqcup D_2) = \cot(\theta/2)$ when $K_1 = K_2 = 1$.
-\item \textbf{Classification of optimal functions and $3 \times 3$ phase dichotomy (Theorem~\ref{thm:optimal}).} For any $A \in \C^{d \times d}$ with $\Sp(A) \subset \Omega$, $K(A, \Omega)$ is attained by a piecewise finite Blaschke product whose degree on $D_j$ is at most $\mu_j - 1 \le d_j - 1$, where $\mu_j$ is the degree of the minimal polynomial of $A|_{\cM_j}$. Analyzing the two canonical $3 \times 3$ couplings of a $2 \times 2$ numerical-range Jordan block to a $1 \times 1$ block reveals a striking dichotomy: eigenvector coupling undergoes a sharp first-order phase transition at $t_c = 4\sqrt{(19\sqrt{19}-82)/15}$ where the optimal function jumps discontinuously from a degree-1 Blaschke product ($\alpha_c \approx 0.219120$) to the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$, whereas generalized-eigenvector coupling forces the optimal function to remain strictly non-constant for every $t \ge 0$ with asymptotic slope $\sqrt{71 + 8\sqrt{2}}/4 > 2$.
+\item \textbf{Exact Schwarz reflection and sharp $c_1(\Omega)$ on disjoint disks (Theorem~\ref{thm:c1}).} For any $m \ge 2$ pairwise disjoint disks \eqref{eq:omega-disks}, $g = \cC_\Omega(\bar{f}, \cdot)$ admits an exact Schwarz-reflection formula, yielding an explicit formula for $c_1(\Omega) = \sup_{\|f\|_\infty \le 1}\|g\|_{\infty, \Omega}$ that strictly improves Crouzeix and Greenbaum's total-variation upper bound $c_1^{\mathrm{CG}}(\Omega)$ for every configuration of $m \ge 2$ disjoint disks, with exact two-disk extremals.
+\item \textbf{Self-contained global transfers and unshifted vs.\ shifted double-layer excesses (Theorem~\ref{thm:delta}).} For general bounded open sets $\Omega$ with finitely many rectifiable boundary components (including arbitrary unions of disjoint regions) and any $A \in \cB(H)$ with $\Sp(A) \subset \Omega$, we provide completely self-contained proofs of both the unshifted and shifted Crouzeix and Palencia / Crouzeix and Greenbaum transfers and the sharp power-iteration transfer $K(A, \Omega) \le \max(\rho, 1 + \sqrt{\rho/2})$ ($\rho = 2 + \delta_{\mathrm{signed}}$) in arbitrary Hilbert spaces (crediting \cite{CP2017,CG2019,LS2026,CG2026} and removing any reliance on external preprints). On the symmetric two-disk family $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ ($a > 1$) and $A(a, t) = \left(\begin{smallmatrix} -a & 2at \\ 0 & a \end{smallmatrix}\right)$, we distinguish the exact unshifted excess $\delta_{\mathrm{opt}}$, the signed shift excess $\delta_{\mathrm{signed}}$, and the negative-part excess $\delta_-$, proving the strict separation $0 = \delta_{\mathrm{signed}} < \delta_{\mathrm{opt}} = 2(2a - \sqrt{4a^2 - 1}) < \delta_- = \frac{4}{\pi}\arcsin(1/(2a))$ at the normal matrix $A(a, 0)$, proving $\delta_{\mathrm{signed}} = \delta_- = \hat\gamma$ identically for all $t \ge \sqrt{2a + 1}/a$, evaluating $\delta_{\mathrm{signed}}(A(a, t), \Omega_a)$ via a complete elliptic integral, and proving asymptotic sharpness of both $2 + \delta_{\mathrm{opt}}$ (for every fixed $a > 1$) and $2 + \delta_{\mathrm{signed}}$ (as $t \to \infty$ then $a \to \infty$). We also construct a real-diagonal Mobius annihilation function $f_{\mathrm{ker}}$ satisfying $g_{\mathrm{ker}}(A(a, t)) = -f_{\mathrm{ker}}(A(a, t))$ identically.
+\item \textbf{Sharp Friedrichs-angle spectral sandwich for two disjoint regions (Theorem~\ref{thm:friedrichs}).} For any $A \in \cB(H)$ with spectrum in any two disjoint bounded regions $\Omega_1 \sqcup \Omega_2$ ($\overline{\Omega_1} \cap \overline{\Omega_2} = \emptyset$) and nonzero Riesz subspaces $\cM_1, \cM_2$ at Friedrichs angle $\theta \in (0, \pi/2]$ ($t = \cot\theta$), we prove $\max(K_1, K_2, t + \sqrt{1 + t^2}) \le K(A, \Omega_1 \sqcup \Omega_2) \le M(K_1, K_2; t)$. On disjoint disks, we prove that both bounds are sharp for every $(K_1, K_2, \theta) \in [1, \infty)^2 \times (0, \pi/2]$: the upper bound is attained in $\C^4$ and the lower bound is attained in $\C^6$, while $K_1 = K_2 = 1$ forces contractive rigidity $K(A, \Omega_1 \sqcup \Omega_2) = \cot(\theta/2)$ on general disjoint regions.
+\item \textbf{Optimal functions on disjoint disks and exact $3 \times 3$ phase dichotomy (Theorem~\ref{thm:optimal}).} On disjoint disks, classical Pick-Nevanlinna theory \cite{Garnett2007,Crouzeix2004} implies that for any $A \in \C^{d \times d}$, $K(A, \Omega)$ is attained by a piecewise finite Blaschke product of degree at most $\mu_j - 1 \le d_j - 1$ on $D_j$. Analyzing the two canonical $3 \times 3$ couplings of a $2 \times 2$ numerical-range Jordan block to a $1 \times 1$ block reveals a sharp phase dichotomy: eigenvector coupling undergoes a first-order phase transition at $t_c = 4\sqrt{(19\sqrt{19} - 82)/15}$ where the optimal function jumps discontinuously from a degree-1 Blaschke extremal ($\alpha_c \approx 0.219120$) to the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$, whereas generalized-eigenvector coupling keeps every optimal function a strictly non-constant degree-1 Blaschke product for every $t \ge 0$ with asymptotic slope $\sqrt{71 + 8\sqrt{2}}/4 > 2$.
 \end{enumerate}
 
-Every algebraic identity, radical expression, interval inequality, and numerical table reported in this paper has been independently verified across five layers (zero-float Python/FLINT-Arb interval arithmetic, 60-digit \texttt{mpmath} quadrature, adversarial \texttt{pytest} checks with negative controls, a Lean 4.36.0 \texttt{Init}-only formalization depending strictly on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$, and automated constant parity checks), detailed in Appendix~\ref{app:certificates}.
+The proofs of all four theorems are completely self-contained in the text. As an independent computational check, every algebraic identity, interval inequality, and numerical table is cross-checked in a companion MIT-licensed repository across exact-arithmetic Python/FLINT scripts, 60-digit \texttt{mpmath} quadrature, adversarial \texttt{pytest} checks, and a Lean 4.36.0 \texttt{Init}-only formalization of the cleared-denominator algebraic and polynomial inequalities supporting Theorems~\ref{thm:c1} through \ref{thm:optimal} (see Appendix~\ref{app:certificates}).
 
 \section{Exact Schwarz Reflection and Sharp Cauchy-Transform Constant}
 \label{sec:c1}
@@ -95,7 +93,7 @@ Throughout this section, let $\Omega = \bigsqcup_{j=1}^m D_j$ be a union of $m \
 \[
 c_1(\Omega) := \sup\bigl\{ \|g\|_{\infty, \Omega} : f \in \cA(\overline{\Omega}),\ \|f\|_{\infty, \Omega} \le 1 \bigr\}, \qquad g = \cC_\Omega(\bar{f}, \cdot),
 \]
-and the Crouzeix and Greenbaum double-layer total-variation upper bound \cite[Lemma 1]{CG2019}:
+and Crouzeix and Greenbaum's double-layer total-variation upper bound \cite[Lemma 1]{CG2019}:
 \[
 c_1^{\mathrm{CG}}(\Omega) := \max_{\sigma_0 \in \partial\Omega} \int_{\partial\Omega} \lvert \mu(\sigma(s), \sigma_0) \rvert\,ds.
 \]
@@ -201,7 +199,7 @@ r_2(d - r_2) - r_1(d - r_1) = (r_2 - r_1)(d - r_1 - r_2)
 
 \begin{table}[ht]
 \centering
-\caption{Exact Cauchy-transform constant $c_1(\Omega)$ versus Crouzeix and Greenbaum's bound $c_1^{\mathrm{CG}}(\Omega)$ for two disjoint disks ($m=2$) across aspect ratios $\rho = \max(r_1, r_2)/(d - \min(r_1, r_2))$. All 15-significant-digit values are certified by FLINT-Arb interval arithmetic in Appendix~\ref{app:certificates}.}
+\caption{Exact Cauchy-transform constant $c_1(\Omega)$ versus Crouzeix and Greenbaum's bound $c_1^{\mathrm{CG}}(\Omega)$ for two disjoint disks ($m = 2$) across aspect ratios $\rho = \max(r_1, r_2)/(d - \min(r_1, r_2))$. All 15-significant-digit values are certified by FLINT-Arb interval arithmetic in Appendix~\ref{app:certificates}.}
 \label{tab:c1}
 \begin{tabular}{@{}ccc@{}}
 \toprule
@@ -219,24 +217,48 @@ $9/10$ & $2.25357801254652$ & $2.42573482748517$ \\
 \section{Relation Between \texorpdfstring{$\|f(A) + g(A)^*\| \le 2 + \delta$}{||f(A)+g(A)*|| <= 2 + delta} and \texorpdfstring{$\|f(A)\|$}{||f(A)||}}
 \label{sec:delta}
 
-We next address the central structural question of AIM Problem 1.8: how the double-layer bound $\|f(A) + g(A)^*\| \le 2 + \delta$ relates to $\|f(A)\|$ on disjoint disks. For $a > 1$ and $t \ge 0$, define the symmetric two-disk domain and $2 \times 2$ test operator
+To clarify the exact relationship between the double-layer inequality $\|f(A) + g(A)^*\| \le 2 + \delta$ and $\|f(A)\|$ on disjoint regions, it is essential to distinguish three distinct notions of the excess $\delta$ associated with a bounded open set $\Omega$ (with finitely many positively oriented rectifiable boundary components) and an operator $A \in \cB(H)$ with $\Sp(A) \subset \Omega$:
+\begin{align}
+\delta_{\mathrm{opt}}(A, \Omega) &:= \sup\bigl\{ \|f(A) + g(A)^*\| : f \in \cA(\overline{\Omega}),\ \|f\|_{\infty, \Omega} \le 1 \bigr\} - 2, \label{eq:def-delta-opt} \\
+\delta_{\mathrm{signed}}(A, \Omega) &:= -\int_{\partial\Omega} \lambda_{\min}(\mu(\sigma(s), A))\,ds, \label{eq:def-delta-signed} \\
+\delta_-(A, \Omega) &:= \int_{\partial\Omega} \max\bigl(0,\ -\lambda_{\min}(\mu(\sigma(s), A))\bigr)\,ds, \label{eq:def-delta-minus}
+\end{align}
+where $\lambda_{\min}(X) = \inf \Sp(X)$ for a self-adjoint operator $X$. The first quantity $\delta_{\mathrm{opt}}$ is the sharp unshifted excess in AIM Problem 1.8. The second quantity $\delta_{\mathrm{signed}}$ is the signed shift excess of Crouzeix and Greenbaum \cite{CG2019,CG2026}: with $\gamma(f) := -\int_{\partial\Omega} f(\sigma(s))\lambda_{\min}(\mu(\sigma(s), A))\,ds$, the shifted operator satisfies $\|S(f, A) + \gamma(f)I\| \le 2 + \delta_{\mathrm{signed}}(A, \Omega)$, whereas the unshifted operator satisfies $\|S(f, A)\| \le 2 + 2\delta_-(A, \Omega)$ (taking the nonpositive shift $\lambda(s) = -\max(0, -\lambda_{\min}(\mu))$ gives $N_-(s) = \mu - \lambda I \ge 0$ with $\int N_- = (2 + \delta_-)I$ and $\lvert \gamma_-(f) \rvert \le \delta_-$). As Theorem~\ref{thm:delta}(c) shows, $\delta_{\mathrm{signed}}$ does not bound the unshifted norm $\|S(f, A)\|$ on disjoint disks, because $\delta_{\mathrm{signed}}(A(a, 0), \Omega_a) = 0$ even though $\delta_{\mathrm{opt}}(A(a, 0), \Omega_a) > 0$.
+
+For $a > 1$ and $t \ge 0$, define the symmetric two-disk domain and $2 \times 2$ test operator
 \begin{equation}
 \label{eq:omega-a-Aat}
 \Omega_a := D(-a, 1) \sqcup D(a, 1), \qquad
-A(a, t) := \begin{pmatrix} -a & 2at \\ 0 & a \end{pmatrix}.
+A(a, t) := \begin{pmatrix} -a & 2at \\ 0 & a \end{pmatrix},
 \end{equation}
-For any bounded operator $A$ with $\Sp(A) \subset \Omega$, define the canonical double-layer excess \cite{CG2019,CG2026}
-\begin{equation}
-\label{eq:def-delta}
-\delta(A, \Omega) := -\int_{\partial\Omega} \lambda_{\min}(\mu(\sigma(s), A))\,ds,
-\end{equation}
-where $\lambda_{\min}(X) = \inf \Sp(X)$ for a self-adjoint operator $X$, and $\mathbf{K}(m) := \int_0^{\pi/2} (1 - m\sin^2\varphi)^{-1/2}\,d\varphi$ denotes the complete elliptic integral of the first kind in the parameter convention $m \in [0, 1)$.
+and let $\mathbf{K}(m) := \int_0^{\pi/2} (1 - m\sin^2\varphi)^{-1/2}\,d\varphi$ denote the complete elliptic integral of the first kind ($m \in [0, 1)$).
 
-\begin{theorem}[Annihilation kernel, global transfers, and asymptotic sharpness of $2 + \delta$]
+\begin{theorem}[Self-contained global transfers, exact excess separation, and asymptotic sharpness]
 \label{thm:delta}
-Let $\Omega = \bigsqcup_{j=1}^m D(c_j, r_j)$ be a union of $m \ge 2$ pairwise disjoint open disks \eqref{eq:omega-disks}.
+Let $\Omega \subset \C$ be a bounded open set whose boundary $\partial\Omega$ is a finite union of positively oriented rectifiable Jordan curves such that $\cA(\overline{\Omega})$ is the uniform closure of rational functions bounded on $\Omega$, and let $A \in \cB(H)$ satisfy $\Sp(A) \subset \Omega$.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-\item \textbf{Pointwise annihilation obstruction.} On $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ ($a > 1$), set $c(a) := 2a - \sqrt{4a^2 - 1} \in (0, 1)$ and define the piecewise Mobius function $f_{\mathrm{ker}} \in \cA(\overline{\Omega_a})$ by
+\item \textbf{Self-contained global spectral-set transfers (general regions).}
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item \emph{Unshifted and shifted Palencia-type transfers \cite{CP2017,CG2019}.} If for every $f \in \cA(\overline{\Omega})$ with $\|f\|_{\infty, \Omega} \le 1$ there exists $\gamma(f) \in \C$ with $\lvert \gamma(f) \rvert \le \hat\gamma$ and $\|f(A) + g(A)^* + \gamma(f)I\| \le 2c_2$, then
+\begin{equation}
+\label{eq:palencia-transfer}
+K(A, \Omega) \le c_2 + \sqrt{c_2^2 + c_1(\Omega) + \hat\gamma}.
+\end{equation}
+In particular, taking $\gamma \equiv 0$ and $2c_2 = 2 + \delta_{\mathrm{opt}}(A, \Omega)$ gives the unshifted AIM 1.8 transfer
+\begin{equation}
+\label{eq:unshifted-transfer}
+K(A, \Omega) \le 1 + \frac{\delta_{\mathrm{opt}}(A, \Omega)}{2} + \sqrt{\Bigl(1 + \frac{\delta_{\mathrm{opt}}(A, \Omega)}{2}\Bigr)^2 + c_1(\Omega)}.
+\end{equation}
+When $\Omega$ is a union of $m \ge 2$ pairwise disjoint disks \eqref{eq:omega-disks}, substituting Theorem~\ref{thm:c1}(b) into \eqref{eq:palencia-transfer} and \eqref{eq:unshifted-transfer} strictly improves the corresponding bounds obtained from $c_1^{\mathrm{CG}}(\Omega)$.
+\item \emph{Sharp power-iteration transfer \cite{LS2026,CG2026}.} If $\lambda : \partial\Omega \to \R$ is bounded and measurable with $N(s) := \mu(\sigma(s), A) - \lambda(s)I \ge 0$ a.e.\ on $\partial\Omega$, set $\delta := -\int_{\partial\Omega}\lambda(s)\,ds$ and $\rho := 2 + \delta = 2 - \int_{\partial\Omega}\lambda(s)\,ds \ge 0$. Then in every complex Hilbert space $H$,
+\begin{equation}
+\label{eq:ls-transfer}
+K(A, \Omega) \le \max\!\Bigl(2 + \delta,\ 1 + \sqrt{1 + \delta/2}\Bigr),
+\end{equation}
+which equals $2 + \delta$ whenever $\delta \ge 0$ (and strictly requires the second branch $1 + \sqrt{1 + \delta/2}$ when $\delta \in [-2, 0)$). In particular, choosing $\lambda(s) = \lambda_{\min}(\mu(\sigma(s), A))$ gives $K(A, \Omega) \le \max(2 + \delta_{\mathrm{signed}}(A, \Omega),\ 1 + \sqrt{1 + \delta_{\mathrm{signed}}(A, \Omega)/2})$, and when $\Omega$ is convex containing $W(A)$ choosing $\lambda \equiv 0$ yields $K(A, \Omega) \le 2$.
+\end{enumerate}
+
+\item \textbf{Real-diagonal annihilation kernel on $\Omega_a$.} On $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ ($a > 1$), set $c(a) := 2a - \sqrt{4a^2 - 1} \in (0, 1)$ and define the piecewise Mobius function $f_{\mathrm{ker}} \in \cA(\overline{\Omega_a})$ by
 \begin{equation}
 \label{eq:f-ker}
 f_{\mathrm{ker}}(z) := \begin{cases}
@@ -244,7 +266,7 @@ f_{\mathrm{ker}}(z) := \begin{cases}
 -\dfrac{(z - a) + c(a)}{1 + c(a)(z - a)}, & z \in \overline{D(a, 1)}.
 \end{cases}
 \end{equation}
-Then $\|f_{\mathrm{ker}}\|_{\infty, \Omega_a} = 1$, $g_{\mathrm{ker}}(-a) = -f_{\mathrm{ker}}(-a) = -c(a)$, and $g_{\mathrm{ker}}(a) = -f_{\mathrm{ker}}(a) = c(a)$. Consequently, for every $t \ge 0$, the matrix $A(a, t)$ in \eqref{eq:omega-a-Aat} satisfies $g_{\mathrm{ker}}(A(a, t)) = -f_{\mathrm{ker}}(A(a, t))$,
+Then $\|f_{\mathrm{ker}}\|_{\infty, \Omega_a} = 1$, $f_{\mathrm{ker}}(-a) = c(a) > 0$, $f_{\mathrm{ker}}(a) = -c(a) < 0$, and $g_{\mathrm{ker}}(\pm a) = -f_{\mathrm{ker}}(\pm a)$. Consequently, for every $t \ge 0$, the matrix $A(a, t)$ in \eqref{eq:omega-a-Aat} satisfies $g_{\mathrm{ker}}(A(a, t)) = -f_{\mathrm{ker}}(A(a, t))$ and
 \begin{equation}
 \label{eq:annihilation-ratio}
 \begin{aligned}
@@ -252,101 +274,166 @@ Then $\|f_{\mathrm{ker}}\|_{\infty, \Omega_a} = 1$, $g_{\mathrm{ker}}(-a) = -f_{
 \frac{\|f_{\mathrm{ker}}(A(a, t)) + g_{\mathrm{ker}}(A(a, t))^*\|}{\|f_{\mathrm{ker}}(A(a, t))\|} &= \frac{2t}{t + \sqrt{1 + t^2}} < 1.
 \end{aligned}
 \end{equation}
-In particular, at the normal matrix $A(a, 0) = \mathrm{diag}(-a, a)$, we obtain $f_{\mathrm{ker}}(A(a, 0)) + g_{\mathrm{ker}}(A(a, 0))^* = 0$ identically even though $\|f_{\mathrm{ker}}(A(a, 0))\| = c(a) > 0$, ruling out any pointwise inequality of the form $\|f(A)\| \le C\|f(A) + g(A)^*\|$.
+At $t = 0$, $f_{\mathrm{ker}}(A(a, 0)) = c(a)\,\mathrm{diag}(1, -1)$ is strictly real and nonzero yet $f_{\mathrm{ker}}(A(a, 0)) + g_{\mathrm{ker}}(A(a, 0))^* = 0$ identically (whereas on a single disk $\D$, $f(0) + \overline{g(0)} = 2\re f(0)$ vanishes only when $f(0)$ is purely imaginary).
 
-\item \textbf{Global spectral-set transfers.} Suppose $A \in \cB(H)$ has $\Sp(A) \subset \Omega$ and $\lambda : \partial\Omega \to \R$ is bounded measurable with $\mu(\sigma(s), A) - \lambda(s)I \ge 0$ a.e.\ on $\partial\Omega$. Write $\delta := -\int_{\partial\Omega} \lambda(s)\,ds$ and $\hat\gamma := \int_{\partial\Omega} \lvert \lambda(s) \rvert\,ds$. Then:
-\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
-\item Combining \cite[Theorem 2]{CG2019} with Theorem~\ref{thm:c1} gives the sharpened Palencia-type bound
-\[
-K(A, \Omega) \le 1 + \frac{\delta}{2} + \sqrt{\Bigl(1 + \frac{\delta}{2}\Bigr)^2 + c_1(\Omega) + \hat\gamma},
-\]
-which strictly improves the bound using $c_1^{\mathrm{CG}}(\Omega)$ for every disjoint-disk configuration.
-\item Combining \cite[Theorem 1]{CG2026} (Lorist and Schwenninger \cite{LS2026}) with the elementary inequality $2 + \delta \ge 1 + \sqrt{1 + \delta/2}$ for $\delta \ge 0$ yields
-\begin{equation}
-\label{eq:ls-transfer}
-K(A, \Omega) \le \max\!\Bigl(2 + \delta,\ 1 + \sqrt{1 + \delta/2}\Bigr),
-\end{equation}
-which simplifies to $K(A, \Omega) \le 2 + \delta$ whenever $\delta \ge 0$ (and strictly requires the second branch $1 + \sqrt{1 + \delta/2}$ when $\delta \in [-2, 0)$).
-\end{enumerate}
-
-\item \textbf{Exact double-layer excess and asymptotic sharpness.} For $A(a, t)$ on $\Omega_a$ ($a > 1$, $t \ge 0$), define
+\item \textbf{Exact excess separation, elliptic-integral law, and asymptotic sharpness on $\Omega_a$.} For $A(a, t)$ on $\Omega_a$ ($a > 1$, $t \ge 0$), define
 \begin{equation}
 \label{eq:Sa}
-S(a) := \frac{8a}{\pi(2a + 1)}\,\mathbf{K}\!\left(\frac{8a}{(2a + 1)^2}\right).
+S(a) := \frac{8a}{\pi(2a + 1)}\,\mathbf{K}\!\left(\frac{8a}{(2a + 1)^2}\right) \in \Bigl(2,\ \frac{4a}{2a - 1}\Bigr).
 \end{equation}
-Then $2 < S(a) < \frac{4a}{2a - 1}$, $\delta(A(a, 0), \Omega_a) = 0$ identically, $\delta(A(a, t), \Omega_a) > 0$ for every $t > 0$, and there exists $C(a) > 0$ depending only on $a$ such that
+Then $K(A(a, t), \Omega_a) = t + \sqrt{1 + t^2}$ for all $t \ge 0$, and:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item At the normal matrix $t = 0$, the three excesses are strictly separated:
 \begin{equation}
-\label{eq:delta-sandwich}
-\max\bigl(2,\ S(a)\,t\bigr) < 2 + \delta(A(a, t), \Omega_a) \le S(a)\,t + \frac{C(a)}{t} \qquad \text{for all } t > 0.
+\label{eq:t0-separation}
+0 = \delta_{\mathrm{signed}}(A(a, 0), \Omega_a)
+< \delta_{\mathrm{opt}}(A(a, 0), \Omega_a) = 2c(a)
+< \delta_-(A(a, 0), \Omega_a) = \frac{4}{\pi}\arcsin\!\Bigl(\frac{1}{2a}\Bigr).
 \end{equation}
-Moreover, $K(A(a, t), \Omega_a) = t + \sqrt{1 + t^2}$ for all $t \ge 0$, so
+\item For every $t \ge \sqrt{2a + 1}/a$, $\lambda_{\min}(\mu(\sigma, A(a, t))) \le 0$ everywhere on $\partial\Omega_a$, and therefore
+\[
+\delta_{\mathrm{signed}}(A(a, t), \Omega_a) = \delta_-(A(a, t), \Omega_a) = \hat\gamma(A(a, t), \Omega_a)
+\]
+identically.
+\item For all $t > 0$, both the unshifted excess and the signed excess satisfy exact non-asymptotic two-sided bounds:
+\begin{gather}
+2\sqrt{1 + t^2} \le 2 + \delta_{\mathrm{opt}}(A(a, t), \Omega_a) \le 2t + 2 + 2c(a), \label{eq:opt-sandwich} \\
+\max\bigl(2,\ S(a)\,t\bigr) < 2 + \delta_{\mathrm{signed}}(A(a, t), \Omega_a) \le S(a)\,t + \frac{2a(2a + 1)}{(2a - 1)^2\,t}. \label{eq:delta-sandwich}
+\end{gather}
+Consequently, the unshifted double-layer norm is asymptotically sharp for every fixed $a > 1$, and the signed transfer bound $2 + \delta_{\mathrm{signed}}$ is asymptotically sharp as $t \to \infty$ followed by $a \to \infty$:
 \begin{equation}
 \label{eq:asymptotic-sharpness}
-\lim_{t \to \infty} \frac{K(A(a, t), \Omega_a)}{2 + \delta(A(a, t), \Omega_a)} = \frac{2}{S(a)} \in \Bigl(\frac{2a - 1}{2a},\ 1\Bigr),
-\qquad
-\lim_{a \to \infty} \lim_{t \to \infty} \frac{K(A(a, t), \Omega_a)}{2 + \delta(A(a, t), \Omega_a)} = 1.
+\lim_{t \to \infty} \frac{K(A(a, t), \Omega_a)}{2 + \delta_{\mathrm{opt}}(A(a, t), \Omega_a)} = 1, \qquad
+\lim_{t \to \infty} \frac{K(A(a, t), \Omega_a)}{2 + \delta_{\mathrm{signed}}(A(a, t), \Omega_a)} = \frac{2}{S(a)} \xrightarrow[a \to \infty]{} 1.
 \end{equation}
+\end{enumerate}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) Since $c = c(a) = 2a - \sqrt{4a^2 - 1} \in (0, 1)$, each branch of \eqref{eq:f-ker} is a Mobius automorphism of the unit disk centered at $\mp a$, so $\lvert f_{\mathrm{ker}} \rvert = 1$ on $\partial\Omega_a$ and $\|f_{\mathrm{ker}}\|_{\infty, \Omega_a} = 1$. Set $r := 1/(2a) = 2c/(1 + c^2)$. At $z = -a \in D_1$, the Schwarz reflection across $\partial D_2$ is $a + 1/(-2a) = a - r$, and at $z = a \in D_2$, the reflection across $\partial D_1$ is $-a + 1/(2a) = -a + r$. Direct evaluation using $r = 2c/(1 + c^2)$ (certified in Lean as \texttt{annihilation\_kernel\_cancellation}) gives
+(a)(i) By the Cauchy integral formula, $K := K(A, \Omega) \le \frac{1}{2\pi}\int_{\partial\Omega}\|(\sigma I - A)^{-1}\|\,\lvert d\sigma \rvert < \infty$. For any $f \in \cA(\overline{\Omega})$ with $\|f\|_{\infty, \Omega} \le 1$, we have $S(f, A)^* = f(A)^* + g(A)$ with $\|g\|_{\infty, \Omega} \le c_1(\Omega)$, and therefore the algebraic identity
 \[
-f_{\mathrm{ker}}(-a) = c, \quad f_{\mathrm{ker}}(a) = -c, \quad
-f_{\mathrm{ker}}(-a + r) = \frac{c - r}{1 - cr} = -c, \quad
-f_{\mathrm{ker}}(a - r) = -\frac{-r + c}{1 - cr} = c.
+\bigl(f(A)^* f(A)\bigr)^2 = f(A)^* f(A)\bigl(S(f, A) + \gamma(f)I\bigr)^* f(A) - f(A)^*\bigl(f(g + \overline{\gamma(f)})f\bigr)(A)
 \]
-Substituting into Theorem~\ref{thm:c1}(a) yields
+holds identically. Taking operator norms and using $\|(f(g + \overline{\gamma(f)})f)(A)\| \le K \|f(g + \overline{\gamma(f)})f\|_{\infty, \Omega} \le K(c_1(\Omega) + \hat\gamma)$ yields
+\[
+\|f(A)\|^4 = \|\bigl(f(A)^* f(A)\bigr)^2\| \le 2c_2 \|f(A)\|^3 + \|f(A)\|^2 K\bigl(c_1(\Omega) + \hat\gamma\bigr) \le 2c_2 K^3 + \bigl(c_1(\Omega) + \hat\gamma\bigr) K^2.
+\]
+Taking the supremum over $\|f\|_{\infty, \Omega} \le 1$ gives $K^4 \le 2c_2 K^3 + (c_1(\Omega) + \hat\gamma)K^2$, i.e., $K \le c_2 + \sqrt{c_2^2 + c_1(\Omega) + \hat\gamma}$, proving \eqref{eq:palencia-transfer} and \eqref{eq:unshifted-transfer}.
+
+(a)(ii) We give a complete self-contained proof in an arbitrary Hilbert space $H$, adapting the power-iteration argument of \cite{LS2026,CG2026} via approximate singular vectors so no compactness or finite-dimensionality is needed. Note first that $\int_{\partial\Omega} \mu(\sigma(s), A)\,ds = 2I$, so $\int_{\partial\Omega} N(s)\,ds = \rho I$ with $\rho = 2 - \int_{\partial\Omega}\lambda(s)\,ds \ge 0$ (since $N(s) \ge 0$ a.e.). For any $h \in \cA(\overline{\Omega})$ with $\|h\|_{\infty, \Omega} \le 1$, define the bounded operator
+\[
+E(h) := \frac{1}{2\pi i}\int_{\partial\Omega} \overline{h(\sigma)}(\sigma I - A)^{-1}\,d\sigma - \int_{\partial\Omega} \overline{h(\sigma)}\lambda(s)I\,ds.
+\]
+Because $N(s) = \frac{1}{2\pi i}\bigl(\sigma'(s)(\sigma I - A)^{-1} - \overline{\sigma'(s)}(\overline{\sigma}I - A^*)^{-1}\bigr) - \lambda(s)I$ and $\bigl(\frac{1}{2\pi i}\int_{\partial\Omega} h(\sigma)(\sigma I - A)^{-1}\,d\sigma\bigr)^* = -\frac{1}{2\pi i}\int_{\partial\Omega} \overline{h(\sigma)}(\overline{\sigma}I - A^*)^{-1}\,d\overline{\sigma}$, we have identically
+\[
+E(h) = \int_{\partial\Omega} \overline{h(\sigma)} N(s)\,ds - h(A)^*,
+\]
+and $E(h)$ commutes with $A$ (hence with $f(A)$). Moreover, $\|E(h)\| \le C_E := \frac{1}{2\pi}\int_{\partial\Omega}\|(\sigma I - A)^{-1}\|\,\lvert d\sigma \rvert + \int_{\partial\Omega}\lvert \lambda(s) \rvert\,ds < \infty$, and by positive semidefiniteness of $N(s)$ and Cauchy-Schwarz, for any $v, w \in H$,
+\begin{equation}
+\label{eq:N-cs}
+\left\lvert \int_{\partial\Omega} \overline{h(\sigma)}\langle N(s)v, w \rangle\,ds \right\rvert
+\le \Bigl(\int_{\partial\Omega} \langle N(s)v, v \rangle\,ds\Bigr)^{1/2}\Bigl(\int_{\partial\Omega} \langle N(s)w, w \rangle\,ds\Bigr)^{1/2}
+= \rho \|v\|\,\|w\|.
+\end{equation}
+Setting $T := f(A)$ for a fixed $f \in \cA(\overline{\Omega})$ with $\|f\|_{\infty, \Omega} \le 1$, applying \eqref{eq:N-cs} to $h = f^n$ gives $\|T^{*n}\| = \|(f^n)(A)^*\| \le \rho + C_E =: M_0$ uniformly for all $n \ge 1$.
+
+Suppose for contradiction that $\kappa := \|T\| > \max(\rho, 1 + \sqrt{\rho/2})$. Then $\kappa > 1$ and $1 - \frac{\rho}{2(\kappa - 1)^2} > 0$. Fix an arbitrary $\varepsilon \in (0, 1)$ and choose a unit vector $x \in H$ with $\|Tx\|^2 \ge \kappa^2 - \varepsilon$. Set $e := T^* T x - \kappa^2 x$; since $\|T^* T x\| \le \kappa^2$, we have
+\[
+\|e\|^2 = \|T^* T x\|^2 - 2\kappa^2 \|Tx\|^2 + \kappa^4 \le 2\kappa^2 \varepsilon \implies \|e\| \le \kappa\sqrt{2\varepsilon}.
+\]
+Define $u(\sigma) := \overline{f(\sigma)} Tx - \kappa x$, $r_1 := \bigl(\int_{\partial\Omega}\langle N(s)u(\sigma), u(\sigma)\rangle\,ds\bigr)^{1/2}$, and $m_n := \re\langle E(f^n) T^n x, x \rangle$ ($n \ge 1$). Because $E(f^n)$ commutes with $T$,
+\[
+m_n = \re\langle E(f^n)x, T^{*n} x \rangle = \re\int_{\partial\Omega}\overline{f(\sigma)}^n \langle N(s)x, T^{*n} x \rangle\,ds - \|T^{*n} x\|^2,
+\]
+and similarly
+\[
+m_{n+1} = \re\langle E(f^{n+1})Tx, T^{*n}x \rangle = \re\int_{\partial\Omega}\overline{f(\sigma)}^{n+1}\langle N(s)Tx, T^{*n}x \rangle\,ds - \re\langle T^{*(n+1)}Tx, T^{*n}x \rangle.
+\]
+Writing $T^{*(n+1)}Tx = T^{*n}(\kappa^2 x + e)$ gives $\lvert \langle T^{*n} e, T^{*n} x \rangle \rvert \le M_0^2 \kappa\sqrt{2\varepsilon} =: \eta$. Hence, applying Cauchy-Schwarz to $N(s)$ and completing the square with $\kappa^2 - \kappa > 0$,
 \begin{align*}
-g_{\mathrm{ker}}(-a) &= \overline{f_{\mathrm{ker}}(-a)} + \overline{f_{\mathrm{ker}}(a)} - \overline{f_{\mathrm{ker}}(a - r)} = c + (-c) - c = -c = -f_{\mathrm{ker}}(-a), \\
-g_{\mathrm{ker}}(a) &= \overline{f_{\mathrm{ker}}(a)} + \overline{f_{\mathrm{ker}}(-a)} - \overline{f_{\mathrm{ker}}(-a + r)} = (-c) + c - (-c) = c = -f_{\mathrm{ker}}(a).
+\kappa m_n - m_{n+1}
+&= (\kappa^2 - \kappa)\|T^{*n}x\|^2 + \re\langle T^{*n}e, T^{*n}x \rangle - \re\int_{\partial\Omega}\overline{f(\sigma)}^n \langle N(s)u(\sigma), T^{*n}x \rangle\,ds \\
+&\ge (\kappa^2 - \kappa)\|T^{*n}x\|^2 - \sqrt{\rho}\,\|T^{*n}x\|\,r_1 - \eta
+\ge -\frac{\rho r_1^2}{4(\kappa^2 - \kappa)} - \eta.
 \end{align*}
-Because $A(a, t) = V \mathrm{diag}(-a, a) V^{-1}$ with $V = \left(\begin{smallmatrix} 1 & t \\ 0 & 1 \end{smallmatrix}\right)$ is diagonalizable with eigenvalues $\{-a, a\}$, any function $h \in \cA(\overline{\Omega_a})$ acts as $h(A(a, t)) = \left(\begin{smallmatrix} h(-a) & t(h(a) - h(-a)) \\ 0 & h(a) \end{smallmatrix}\right)$. Thus
+Multiplying by $\kappa^{-n}$ and summing $n = 1, \dots, k$ yields
 \[
-f_{\mathrm{ker}}(A(a, t)) = c\begin{pmatrix} 1 & -2t \\ 0 & -1 \end{pmatrix}, \qquad
-g_{\mathrm{ker}}(A(a, t)) = -f_{\mathrm{ker}}(A(a, t)),
+m_1 - \kappa^{-k} m_{k+1} = \sum_{n=1}^k \kappa^{-n}(\kappa m_n - m_{n+1}) \ge -\frac{\rho r_1^2}{4\kappa(\kappa - 1)^2} - \frac{\eta}{\kappa - 1}.
 \]
-so $f_{\mathrm{ker}}(A(a, t)) + g_{\mathrm{ker}}(A(a, t))^* = c\left(\begin{smallmatrix} 0 & -2t \\ 2t & 0 \end{smallmatrix}\right)$, whose spectral norm is $2c t$. Meanwhile, the eigenvalues of $f_{\mathrm{ker}}(A(a, t))^* f_{\mathrm{ker}}(A(a, t)) = c^2\left(\begin{smallmatrix} 1 & -2t \\ -2t & 4t^2 + 1 \end{smallmatrix}\right)$ are $c^2(2t^2 + 1 \pm 2t\sqrt{1 + t^2}) = c^2(\sqrt{1 + t^2} \pm t)^2$, giving $\|f_{\mathrm{ker}}(A(a, t))\| = c(t + \sqrt{1 + t^2})$ and \eqref{eq:annihilation-ratio}. The strict inequality $2t < t + \sqrt{1 + t^2}$ for all $t \ge 0$ is verified in Lean as \texttt{annihilation\_ratio\_sub\_unity}.
-
-(b) Part (i) follows directly by substituting $c_2 = 1 + \delta/2$ and Theorem~\ref{thm:c1}(d) into \cite[Theorem 2]{CG2019}. Part (ii) follows from \cite[Theorem 1]{CG2026}, which establishes $K(A, \Omega) \le \max(\rho, 1 + \sqrt{\rho/2})$ with $\rho = 2 - \int_{\partial\Omega} \lambda(s)\,ds = 2 + \delta \ge 0$; for $\delta \ge 0$, $(1 + \delta)^2 \ge 1 + \delta/2$ (verified in Lean as \texttt{positive\_shift\_transfer\_dominance}), so $2 + \delta \ge 1 + \sqrt{1 + \delta/2}$, whereas for $\delta \in [-2, 0)$ we have $2 + \delta < 1 + \sqrt{1 + \delta/2}$ (for example, at $\delta = -1/2$, $2 + \delta = 3/2 < 1 + \sqrt{3}/2$).
-
-(c) For $A = A(a, t)$ and $\sigma \in \partial\Omega_a$ with outward unit normal $n(\sigma) = -i\sigma'(s)$, we have $(\sigma I - A)^{-1} = \left(\begin{smallmatrix} (\sigma+a)^{-1} & 2at(\sigma+a)^{-1}(\sigma-a)^{-1} \\ 0 & (\sigma-a)^{-1} \end{smallmatrix}\right)$ and $\mu(\sigma, A) = \frac{1}{2\pi}(n(\sigma)(\sigma I - A)^{-1} + \overline{n(\sigma)}((\sigma I - A)^{-1})^*)$. Writing $\mu(\sigma, A) = \left(\begin{smallmatrix} \mu_{11} & \mu_{12} \\ \overline{\mu_{12}} & \mu_{22} \end{smallmatrix}\right)$, its smaller eigenvalue is
+Since $\lvert m_{k+1} \rvert \le C_E M_0$ is bounded independently of $k$ and $\kappa > 1$, letting $k \to \infty$ gives $m_1 \ge -\frac{\rho r_1^2}{4\kappa(\kappa - 1)^2} - \frac{\eta}{\kappa - 1}$. On the other hand, $m_1 = \re\int_{\partial\Omega}\overline{f(\sigma)}\langle N(s)Tx, x \rangle\,ds - \|Tx\|^2$, so expanding $r_1^2$ and using $\lvert f(\sigma) \rvert \le 1$, $\|Tx\|^2 \le \kappa^2$, and $-\|Tx\|^2 \le -\kappa^2 + \varepsilon$ yields
+\begin{align*}
+r_1^2 &\le \rho\|Tx\|^2 + \rho\kappa^2\|x\|^2 - 2\kappa\re\int_{\partial\Omega}\overline{f(\sigma)}\langle N(s)Tx, x \rangle\,ds \\
+&= \rho\|Tx\|^2 + \rho\kappa^2 - 2\kappa\|Tx\|^2 - 2\kappa m_1 \\
+&\le 2\kappa^2(\rho - \kappa) + 2\kappa\varepsilon + \frac{\rho r_1^2}{2(\kappa - 1)^2} + \frac{2\kappa\eta}{\kappa - 1}.
+\end{align*}
+Rearranging gives
 \[
-\lambda_{\min}(\mu(\sigma, A)) = \frac{\mu_{11} + \mu_{22}}{2} - \sqrt{\Bigl(\frac{\mu_{11} - \mu_{22}}{2}\Bigr)^2 + \lvert \mu_{12} \rvert^2}.
+0 \le r_1^2\Bigl(1 - \frac{\rho}{2(\kappa - 1)^2}\Bigr) \le 2\kappa^2(\rho - \kappa) + 2\kappa\varepsilon + \frac{2\kappa^2 M_0^2 \sqrt{2\varepsilon}}{\kappa - 1}.
 \]
-Because $\int_{\partial\Omega_a} \mu(\sigma, A)\,ds = 2I$, we have $\int_{\partial\Omega_a} \frac{1}{2}(\mu_{11} + \mu_{22})\,ds = 2$, and therefore
+Because $2\kappa^2(\rho - \kappa) < 0$ is independent of $\varepsilon$ while the remaining terms tend to $0$ as $\varepsilon \to 0^+$, choosing $\varepsilon$ sufficiently small produces a contradiction. Thus $\|f(A)\| \le \max(\rho, 1 + \sqrt{\rho/2})$. For $\delta \ge 0$, $(1 + \delta)^2 \ge 1 + \delta/2$ (verified in Lean as \texttt{positive\_shift\_transfer\_dominance}), so $2 + \delta \ge 1 + \sqrt{1 + \delta/2}$, whereas for $\delta \in [-2, 0)$ (e.g.\ $\delta = -1/2$) we have $2 + \delta < 1 + \sqrt{1 + \delta/2}$.
+
+(b) Since $c = c(a) = 2a - \sqrt{4a^2 - 1} \in (0, 1)$, each branch of \eqref{eq:f-ker} is a Mobius automorphism of the unit disk centered at $\mp a$, so $\|f_{\mathrm{ker}}\|_{\infty, \Omega_a} = 1$. Set $r := 1/(2a) = 2c/(1 + c^2)$. At $z = -a \in D_1$, the Schwarz reflection across $\partial D_2$ is $a - r$, and at $z = a \in D_2$, the reflection across $\partial D_1$ is $-a + r$. Direct evaluation using $r = 2c/(1 + c^2)$ (certified in Lean as \texttt{annihilation\_kernel\_cancellation}) gives $f_{\mathrm{ker}}(-a) = c$, $f_{\mathrm{ker}}(a) = -c$, $f_{\mathrm{ker}}(-a + r) = -c$, and $f_{\mathrm{ker}}(a - r) = c$. Substituting into Theorem~\ref{thm:c1}(a) yields $g_{\mathrm{ker}}(-a) = c + (-c) - c = -c = -f_{\mathrm{ker}}(-a)$ and $g_{\mathrm{ker}}(a) = (-c) + c - (-c) = c = -f_{\mathrm{ker}}(a)$. Because $A(a, t) = V\mathrm{diag}(-a, a)V^{-1}$ with $V = \left(\begin{smallmatrix} 1 & t \\ 0 & 1 \end{smallmatrix}\right)$, every $h \in \cA(\overline{\Omega_a})$ satisfies $h(A(a, t)) = \left(\begin{smallmatrix} h(-a) & t(h(a) - h(-a)) \\ 0 & h(a) \end{smallmatrix}\right)$, whence $f_{\mathrm{ker}}(A(a, t)) = c\left(\begin{smallmatrix} 1 & -2t \\ 0 & -1 \end{smallmatrix}\right)$, $g_{\mathrm{ker}}(A(a, t)) = -f_{\mathrm{ker}}(A(a, t))$, $\|f_{\mathrm{ker}}(A(a, t)) + g_{\mathrm{ker}}(A(a, t))^*\| = 2ct$, and $\|f_{\mathrm{ker}}(A(a, t))\| = c(t + \sqrt{1 + t^2})$. The strict inequality $2t < t + \sqrt{1 + t^2}$ is verified in Lean as \texttt{annihilation\_ratio\_sub\_unity}.
+
+(c) For any $f \in \cA(\overline{\Omega_a})$ with $\|f\|_\infty \le 1$, entrywise domination on
+\[
+f(A(a, t)) = \begin{pmatrix} f(-a) & t(f(a) - f(-a)) \\ 0 & f(a) \end{pmatrix}
+\]
+gives $\|f(A(a, t))\| \le \|\left(\begin{smallmatrix} 1 & 2t \\ 0 & 1 \end{smallmatrix}\right)\| = t + \sqrt{1 + t^2}$, attained by $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$; hence $K(A(a, t), \Omega_a) = t + \sqrt{1 + t^2}$.
+
+Next compute $\mu(\sigma, A(a, t)) = \left(\begin{smallmatrix} \mu_{11} & \mu_{12} \\ \overline{\mu_{12}} & \mu_{22} \end{smallmatrix}\right)$. Since $\int_{\partial\Omega_a} \mu(\sigma, A)\,ds = 2I$, we have $\int_{\partial\Omega_a} \frac{1}{2}(\mu_{11} + \mu_{22})\,ds = 2$, and therefore
 \begin{equation}
 \label{eq:rho-exact-int}
-2 + \delta(A(a, t), \Omega_a) = \int_{\partial\Omega_a} \sqrt{\Bigl(\frac{\mu_{11}(\sigma) - \mu_{22}(\sigma)}{2}\Bigr)^2 + \lvert \mu_{12}(\sigma) \rvert^2}\,ds.
+2 + \delta_{\mathrm{signed}}(A(a, t), \Omega_a) = \int_{\partial\Omega_a} \sqrt{\Bigl(\frac{\mu_{11}(\sigma) - \mu_{22}(\sigma)}{2}\Bigr)^2 + \lvert \mu_{12}(\sigma) \rvert^2}\,ds.
 \end{equation}
-On $\partial D_1$ ($\sigma = -a + e^{i\theta}$, $n = e^{i\theta}$), we compute directly
+On $\partial D_1$ ($\sigma = -a + e^{i\theta}$, outward unit normal $n = e^{i\theta}$), direct calculation yields
 \[
 \mu_{11} = \frac{1}{\pi}, \qquad
 \mu_{22} = \frac{1}{\pi}\re\frac{e^{i\theta}}{-2a + e^{i\theta}} = \frac{1}{\pi}\frac{1 - 2a\cos\theta}{4a^2 + 1 - 4a\cos\theta}, \qquad
 \lvert \mu_{12} \rvert = \frac{at}{\pi\lvert 2a - e^{i\theta} \rvert}.
 \]
-For $a > 1$ and all $\theta \in [0, 2\pi)$, we have $\mu_{22} \le \frac{1}{\pi(2a - 1)} < \frac{1}{\pi} = \mu_{11}$ and $\int_0^{2\pi} \mu_{22}\,d\theta = 0$ (since $z \mapsto z/(-2a+z)$ is holomorphic on $\overline{\D}$ and vanishes at $0$). By symmetry on $\partial D_2$, $\mu_{22} = \frac{1}{\pi} > \mu_{11}$ everywhere and $\int_0^{2\pi} \mu_{11}\,d\theta = 0$. Setting $t = 0$ in \eqref{eq:rho-exact-int} therefore gives $2 + \delta(A(a, 0), \Omega_a) = \frac{1}{2}(2 - 0) + \frac{1}{2}(2 - 0) = 2$, i.e., $\delta(A(a, 0), \Omega_a) = 0$.
+On $[0, 2\pi)$, $\mu_{22}$ ranges strictly between $-\frac{1}{\pi(2a - 1)}$ (at $\theta = 0$) and $\frac{1}{\pi(2a + 1)}$ (at $\theta = \pi$), so $\mu_{22} \le \frac{1}{\pi(2a + 1)} < \frac{1}{\pi} = \mu_{11}$ everywhere on $\partial D_1$, with $\int_0^{2\pi} \mu_{22}\,d\theta = 0$. By symmetry on $\partial D_2$, $\mu_{22} = \frac{1}{\pi} > \mu_{11}$ everywhere and $\int_0^{2\pi} \mu_{11}\,d\theta = 0$.
 
-For $t > 0$, $\lvert \mu_{12}(\sigma) \rvert > 0$ everywhere on $\partial\Omega_a$, so the integrand in \eqref{eq:rho-exact-int} strictly exceeds both $\lvert \mu_{11} - \mu_{22} \rvert/2$ and $\lvert \mu_{12} \rvert$. Integrating $\lvert \mu_{12} \rvert$ over both unit circles (which contribute identically by reflection $\sigma \mapsto -\sigma$) yields
+For (i) ($t = 0$), \eqref{eq:rho-exact-int} gives $2 + \delta_{\mathrm{signed}}(A(a, 0), \Omega_a) = 1 + 1 = 2$, so $\delta_{\mathrm{signed}}(A(a, 0), \Omega_a) = 0$. Meanwhile, on $\partial D_1$, $\lambda_{\min}(\mu) = \mu_{22}(\sigma) = \frac{1}{\pi}\frac{d}{ds}\arg(\sigma - a)$ has mean $0$ and total variation $\int_{\partial D_1}\lvert \mu_{22} \rvert\,ds = \frac{4}{\pi}\arcsin(1/(2a))$ (Theorem~\ref{thm:c1}(d) with $\rho = 1/(2a)$), so its negative-part integral is $\frac{2}{\pi}\arcsin(1/(2a))$; summing over both circles gives $\delta_-(A(a, 0), \Omega_a) = \frac{4}{\pi}\arcsin(1/(2a))$. For the exact unshifted norm at $t = 0$, Theorem~\ref{thm:c1}(a) gives
+\[
+f(-a) + \overline{g(-a)} = 2\re f(-a) + \bigl(f(a) - f(a - r)\bigr), \qquad r = \frac{1}{2a},
+\]
+and symmetrically at $a$. By Lemma~\ref{lem:sp-diff}, $\lvert f(-a) + \overline{g(-a)} \rvert \le 2 + \frac{2r}{1 + \sqrt{1 - r^2}} = 2 + 2c(a)$, with equality attained by $f|_{D_1} \equiv 1$ and $f|_{D_2}(z) = \frac{c(a) + (z - a)}{1 + c(a)(z - a)}$ (since $f(a) - f(a - r) = 2c(a)$). Thus $\delta_{\mathrm{opt}}(A(a, 0), \Omega_a) = 2c(a) = 2\tan(\frac{1}{2}\arcsin(1/(2a))) < \frac{4}{\pi}\arcsin(1/(2a)) = \delta_-(A(a, 0), \Omega_a)$ by the strict concavity of $h(\theta) = \frac{4}{\pi}\theta - 2\tan(\theta/2)$ on $(0, \pi/2)$, proving \eqref{eq:t0-separation}.
+
+For (ii), on $\partial D_1$ we have $\operatorname{tr}(\mu) = \mu_{11} + \mu_{22} > 0$ and
+\[
+\det(\mu(\sigma, A(a, t))) = \mu_{11}\mu_{22} - \lvert \mu_{12} \rvert^2 = \frac{1 - 2a\cos\theta - a^2 t^2}{\pi^2(4a^2 + 1 - 4a\cos\theta)}.
+\]
+Since $\max_\theta(1 - 2a\cos\theta) = 2a + 1$, we have $\det(\mu) \le 0$ (and hence $\lambda_{\min}(\mu) \le 0$) everywhere on $\partial D_1$ (and symmetrically on $\partial D_2$) whenever $a^2 t^2 \ge 2a + 1$, i.e., $t \ge \sqrt{2a + 1}/a$. Thus $\delta_{\mathrm{signed}} = \delta_- = \hat\gamma$ identically for all $t \ge \sqrt{2a + 1}/a$.
+
+For (iii), examine the unshifted matrix $S(f, A(a, t)) = f(A(a, t)) + g(A(a, t))^*$:
+\[
+S(f, A(a, t)) = \begin{pmatrix} f(-a) + \overline{g(-a)} & t(f(a) - f(-a)) \\ t(\overline{g(a)} - \overline{g(-a)}) & f(a) + \overline{g(a)} \end{pmatrix}.
+\]
+For the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$, Theorem~\ref{thm:c1}(a) gives $g_0 = f_0$ identically, so $S(f_0, A(a, t)) = \left(\begin{smallmatrix} 2 & -2t \\ -2t & -2 \end{smallmatrix}\right)$ has spectral norm $2\sqrt{1 + t^2}$, giving the lower bound in \eqref{eq:opt-sandwich}. For the upper bound in \eqref{eq:opt-sandwich}, subtracting the two formulas of Theorem~\ref{thm:c1}(a) yields an exact cancellation of the center values:
+\[
+g(a) - g(-a) = \overline{f(a - r)} - \overline{f(-a + r)},
+\]
+so $\lvert g(a) - g(-a) \rvert \le 2$ for every $f$ with $\|f\|_\infty \le 1$, while $\lvert f(\pm a) + \overline{g(\pm a)} \rvert \le 2 + 2c(a)$ by part (i). Splitting $S(f, A(a, t))$ into its diagonal and off-diagonal parts gives $\|S(f, A(a, t))\| \le 2t + 2 + 2c(a)$, proving \eqref{eq:opt-sandwich}.
+
+For \eqref{eq:delta-sandwich}, when $t > 0$ we have $\lvert \mu_{12} \rvert > 0$ everywhere on $\partial\Omega_a$. Integrating $\lvert \mu_{12} \rvert$ over both symmetric circles via $\theta = \pi - 2\varphi$ yields
 \begin{align*}
 \int_{\partial\Omega_a} \lvert \mu_{12}(\sigma) \rvert\,ds
 &= \frac{2at}{\pi}\int_0^{2\pi} \frac{d\theta}{\sqrt{4a^2 + 1 - 4a\cos\theta}}
 = \frac{4at}{\pi}\int_0^{\pi} \frac{d\theta}{\sqrt{(2a + 1)^2 - 8a\cos^2(\theta/2)}} \\
 &= \frac{8at}{\pi(2a + 1)}\int_0^{\pi/2} \frac{d\varphi}{\sqrt{1 - \frac{8a}{(2a + 1)^2}\sin^2\varphi}}
-= S(a)\,t,
+= S(a)\,t.
 \end{align*}
-where we substituted $\theta = \pi - 2\varphi$. Thus $2 + \delta(A(a, t), \Omega_a) > \max(2, S(a)\,t)$ for all $t > 0$ (in particular $\delta(A(a, t), \Omega_a) > 0$). For the upper bound in \eqref{eq:delta-sandwich}, note that on $\partial D_1$ we have $\mu_{11} = \frac{1}{\pi}$ and $\mu_{22} = \frac{1}{\pi}\frac{1 - 2a\cos\theta}{4a^2 + 1 - 4a\cos\theta} \ge -\frac{1}{\pi(2a - 1)}$ (since $\frac{1 - 2a\cos\theta}{4a^2 + 1 - 4a\cos\theta} + \frac{1}{2a - 1} = \frac{2a(2a + 1)(1 - \cos\theta)}{(2a - 1)(4a^2 + 1 - 4a\cos\theta)} \ge 0$), so $0 < \frac{\mu_{11} - \mu_{22}}{2} \le \frac{a}{\pi(2a - 1)}$, and identically on $\partial D_2$ by symmetry. Applying $\sqrt{b^2 + x^2} \le x + b^2/(2x)$ with $x = \lvert \mu_{12} \rvert \ge \frac{at}{\pi(2a + 1)}$ and integrating over $\partial\Omega_a$ (total length $4\pi$) yields \eqref{eq:delta-sandwich} with $C(a) = \frac{2a(2a + 1)}{(2a - 1)^2}$.
-
-To bound $S(a)$, observe that by the mean-value property for $w \mapsto (2a - w)^{-1}$ on $\overline{\D}$ and the strict triangle inequality (since $(2a - e^{i\theta})^{-1}$ has non-constant argument),
+Hence \eqref{eq:rho-exact-int} gives $2 + \delta_{\mathrm{signed}}(A(a, t), \Omega_a) > \max(2, S(a)\,t)$ for all $t > 0$. Using $0 < \frac{\mu_{11} - \mu_{22}}{2} \le \frac{1}{2\pi}(1 + \frac{1}{2a - 1}) = \frac{a}{\pi(2a - 1)}$, $x = \lvert \mu_{12} \rvert \ge \frac{at}{\pi(2a + 1)}$, and $\sqrt{b^2 + x^2} \le x + b^2/(2x)$ over $\partial\Omega_a$ (total length $4\pi$) yields \eqref{eq:delta-sandwich}. By the mean-value property for $(2a - w)^{-1}$ on $\overline{\D}$ and the strict triangle inequality,
 \[
 \frac{1}{2a} = \left\lvert \frac{1}{2\pi}\int_0^{2\pi} \frac{d\theta}{2a - e^{i\theta}} \right\rvert < \frac{1}{2\pi}\int_0^{2\pi} \frac{d\theta}{\lvert 2a - e^{i\theta} \rvert} = \frac{S(a)}{4a} < \frac{1}{2a - 1},
 \]
-giving $2 < S(a) < \frac{4a}{2a - 1}$. Finally, for any $f \in \cA(\overline{\Omega_a})$ with $\|f\|_\infty \le 1$, we have $f(A(a, t)) = \left(\begin{smallmatrix} f(-a) & t(f(a) - f(-a)) \\ 0 & f(a) \end{smallmatrix}\right)$, so entrywise domination gives $\|f(A(a, t))\| \le \|\left(\begin{smallmatrix} 1 & 2t \\ 0 & 1 \end{smallmatrix}\right)\| = t + \sqrt{1 + t^2}$, attained by $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$. Hence $K(A(a, t), \Omega_a) = t + \sqrt{1 + t^2} = 2t + O(t^{-1})$, which combined with \eqref{eq:delta-sandwich} and $S(a) \to 2$ as $a \to \infty$ proves \eqref{eq:asymptotic-sharpness}.
+so $2 < S(a) < \frac{4a}{2a - 1}$ and $S(a) \to 2$ as $a \to \infty$. Combining $K(A(a, t), \Omega_a) = t + \sqrt{1 + t^2} = 2t + O(t^{-1})$ with \eqref{eq:opt-sandwich} and \eqref{eq:delta-sandwich} proves \eqref{eq:asymptotic-sharpness}.
 \end{proof}
 
 \begin{table}[ht]
 \centering
-\caption{Exact annihilation norm $c(a) = 2a - \sqrt{4a^2 - 1}$ and double-layer asymptotic slope $S(a)$ on $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ (certified to 15 significant digits in Appendix~\ref{app:certificates}).}
+\caption{Exact annihilation norm $c(a) = 2a - \sqrt{4a^2 - 1}$ (so $\delta_{\mathrm{opt}}(A(a, 0), \Omega_a) = 2c(a)$) and double-layer asymptotic slope $S(a)$ on $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ (certified to 15 significant digits in Appendix~\ref{app:certificates}).}
 \label{tab:delta}
 \begin{tabular}{@{}ccc@{}}
 \toprule
@@ -360,75 +447,70 @@ $10$  & $0.0250156445618211$ & $2.00125176087011$ \\
 \end{tabular}
 \end{table}
 
-\section{Sharp Friedrichs-Angle Spectral Constant for Two Disjoint Disks}
+\section{Sharp Friedrichs-Angle Spectral Sandwich for Two Disjoint Regions}
 \label{sec:friedrichs}
 
-Let $H$ be any complex Hilbert space (finite or infinite dimensional), and let $A \in \cB(H)$ satisfy $\Sp(A) \subset D_1 \sqcup D_2$, where $D_1, D_2$ are disjoint open disks ($\lvert c_1 - c_2 \rvert > r_1 + r_2$). Assume that $\Sp(A) \cap D_1 \neq \emptyset$ and $\Sp(A) \cap D_2 \neq \emptyset$, so that the Riesz spectral projections $P_1, P_2$ onto the closed invariant subspaces $\cM_j := \Ran(P_j)$ ($j = 1, 2$) are both nonzero and satisfy $P_1 + P_2 = I$, $P_1 P_2 = P_2 P_1 = 0$, and $H = \cM_1 \dot{+} \cM_2$. Recall the Friedrichs angle $\theta \in (0, \pi/2]$ between $\cM_1$ and $\cM_2$:
+Let $H$ be any complex Hilbert space (finite or infinite dimensional), and let $\Omega = \Omega_1 \sqcup \Omega_2$ be the union of any two bounded open regions $\Omega_1, \Omega_2 \subset \C$ with disjoint closures $\overline{\Omega_1} \cap \overline{\Omega_2} = \emptyset$ such that $\cA(\overline{\Omega}) \cong \cA(\overline{\Omega_1}) \times \cA(\overline{\Omega_2})$ coincides with the uniform closure of bounded rational functions on $\Omega$. Let $A \in \cB(H)$ satisfy $\Sp(A) \subset \Omega_1 \sqcup \Omega_2$ with $\Sp(A) \cap \Omega_1 \neq \emptyset$ and $\Sp(A) \cap \Omega_2 \neq \emptyset$, so that the Riesz spectral projections $P_1, P_2$ onto the closed invariant subspaces $\cM_j := \Ran(P_j)$ ($j = 1, 2$) are both nonzero and satisfy $P_1 + P_2 = I$, $P_1 P_2 = P_2 P_1 = 0$, and $H = \cM_1 \dot{+} \cM_2$. Recall the Friedrichs angle $\theta \in (0, \pi/2]$ between $\cM_1$ and $\cM_2$:
 \[
 \cos\theta := \sup\bigl\{ \lvert \langle u_1, u_2 \rangle \rvert : u_1 \in \cM_1,\ u_2 \in \cM_2,\ \|u_1\| = \|u_2\| = 1 \bigr\} \in [0, 1).
 \]
-By standard Hilbert-space geometry (see e.g.\ \cite{Deutsch1995}), $\|P_1\| = \|P_2\| = \csc\theta \ge 1$, and we set
-\[
-t := \cot\theta = \sqrt{\|P_1\|^2 - 1} \in [0, \infty).
-\]
-Denote by $K_j := K(A|_{\cM_j}, D_j) \ge 1$ the optimal spectral constant of the restriction $A|_{\cM_j} \in \cB(\cM_j)$ on $\overline{D_j}$ (note $K_j \le 2$ whenever $W(A|_{\cM_j}) \subseteq \overline{D_j}$ by \cite{LS2026}, and $K_j = 1$ whenever $A|_{\cM_j}$ is normal or satisfies von Neumann's inequality on $D_j$).
+By standard Hilbert-space geometry \cite{Deutsch1995}, $\|P_1\| = \|P_2\| = \csc\theta \ge 1$, and we set $t := \cot\theta = \sqrt{\|P_1\|^2 - 1} \in [0, \infty)$. Denote by $K_j := K(A|_{\cM_j}, \Omega_j) \ge 1$ the optimal spectral constant of $A|_{\cM_j} \in \cB(\cM_j)$ on $\overline{\Omega_j}$ (note that by Theorem~\ref{thm:delta}(a)(ii), $K_j \le 2$ whenever $\Omega_j$ is convex containing $W(A|_{\cM_j})$, and $K_j = 1$ whenever $A|_{\cM_j}$ is normal or satisfies von Neumann's inequality on $\Omega_j$).
 
-\begin{theorem}[Sharp Friedrichs-angle spectral sandwich and contractive rigidity]
+\begin{theorem}[Sharp two-sided Friedrichs-angle sandwich and contractive rigidity]
 \label{thm:friedrichs}
-Let $A \in \cB(H)$ have $\Sp(A) \subset D_1 \sqcup D_2$ with nonzero Riesz subspaces $\cM_1, \cM_2$ at Friedrichs angle $\theta \in (0, \pi/2]$ ($t = \cot\theta$) and component spectral constants $K_j = K(A|_{\cM_j}, D_j) \ge 1$ ($j = 1, 2$). Define
+Let $A \in \cB(H)$ have $\Sp(A) \subset \Omega_1 \sqcup \Omega_2$ ($\overline{\Omega_1} \cap \overline{\Omega_2} = \emptyset$) with nonzero Riesz subspaces $\cM_1, \cM_2$ at Friedrichs angle $\theta \in (0, \pi/2]$ ($t = \cot\theta$) and component spectral constants $K_j = K(A|_{\cM_j}, \Omega_j) \ge 1$ ($j = 1, 2$). Define
 \begin{equation}
 \label{eq:M-friedrichs}
 M(K_1, K_2; t) := \frac{(K_1 + K_2)\sqrt{1 + t^2} + \sqrt{(K_1 - K_2)^2 + (K_1 + K_2)^2 t^2}}{2}.
 \end{equation}
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-\item \textbf{Universal two-sided sandwich.} In every complex Hilbert space $H$,
+\item \textbf{Universal two-sided sandwich (general disjoint regions).} In every complex Hilbert space $H$,
 \begin{equation}
 \label{eq:friedrichs-sandwich}
-\max\bigl(K_1,\ K_2,\ t + \sqrt{1 + t^2}\bigr) \le K(A, D_1 \sqcup D_2) \le M(K_1, K_2; t).
+\max\bigl(K_1,\ K_2,\ t + \sqrt{1 + t^2}\bigr) \le K(A, \Omega_1 \sqcup \Omega_2) \le M(K_1, K_2; t).
 \end{equation}
-\item \textbf{Exact $4 \times 4$ sharpness.} For every pair $K_1, K_2 \ge 1$ and every $\theta \in (0, \pi/2]$, there exists $A \in \C^{4 \times 4}$ with $\Sp(A) = \{c_1, c_2\} \subset D_1 \sqcup D_2$, Friedrichs angle $\theta$, and $K(A|_{\cM_j}, D_j) = K_j$ ($j = 1, 2$) such that
+\item \textbf{Exact sharpness of both bounds on disjoint disks.} Let $\Omega_1 = D(c_1, r_1)$ and $\Omega_2 = D(c_2, r_2)$ be disjoint open disks ($\lvert c_1 - c_2 \rvert > r_1 + r_2$). For every $K_1, K_2 \ge 1$ and every $\theta \in (0, \pi/2]$:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item There exists $A_{\mathrm{up}} \in \C^{4 \times 4}$ with $\Sp(A_{\mathrm{up}}) = \{c_1, c_2\}$, Friedrichs angle $\theta$, and component constants $K(A_{\mathrm{up}}|_{\cM_j}, D_j) = K_j$ ($j = 1, 2$) attaining the upper bound:
 \[
-K(A, D_1 \sqcup D_2) = M(K_1, K_2; t).
+K(A_{\mathrm{up}}, D_1 \sqcup D_2) = M(K_1, K_2; t).
 \]
-Moreover, if $K_1, K_2 \le 2$, the restrictions satisfy $W(A|_{\cM_j}) \subseteq \overline{D_j}$ for $j = 1, 2$.
-\item \textbf{Contractive rigidity.} Whenever $K_1 = K_2 = 1$ (in particular, whenever each restriction $A|_{\cM_j}$ is a scaled contraction on $D_j$, or whenever $A|_{\cM_j}$ is normal on $\cM_j$), the upper and lower bounds in \eqref{eq:friedrichs-sandwich} coincide:
+\item There exists $A_{\mathrm{low}} \in \C^{6 \times 6}$ with $\Sp(A_{\mathrm{low}}) = \{c_1, c_2\}$, Friedrichs angle $\theta$, and component constants $K(A_{\mathrm{low}}|_{\cM_j}, D_j) = K_j$ ($j = 1, 2$) attaining the lower bound:
+\[
+K(A_{\mathrm{low}}, D_1 \sqcup D_2) = \max\bigl(K_1,\ K_2,\ t + \sqrt{1 + t^2}\bigr).
+\]
+\end{enumerate}
+Moreover, if $K_1, K_2 \le 2$, the restrictions of both $A_{\mathrm{up}}$ and $A_{\mathrm{low}}$ satisfy $W(A|_{\cM_j}) \subseteq \overline{D_j}$ for $j = 1, 2$.
+\item \textbf{Contractive rigidity (general disjoint regions).} Whenever $K_1 = K_2 = 1$, the upper and lower bounds in \eqref{eq:friedrichs-sandwich} coincide:
 \begin{equation}
 \label{eq:contractive-rigidity}
-K(A, D_1 \sqcup D_2) = \cot\Bigl(\frac{\theta}{2}\Bigr) = t + \sqrt{1 + t^2} = \|P_1\| + \sqrt{\|P_1\|^2 - 1},
+K(A, \Omega_1 \sqcup \Omega_2) = \cot\Bigl(\frac{\theta}{2}\Bigr) = t + \sqrt{1 + t^2} = \|P_1\| + \sqrt{\|P_1\|^2 - 1},
 \end{equation}
-attained by the locally constant function $f_0 := \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$. When $\dim H = 2$ and $t > 0$, $f_0$ is the unique maximizer up to a global unimodular factor.
+attained by the locally constant function $f_0 := \mathbf{1}_{\Omega_1} - \mathbf{1}_{\Omega_2}$. When $\dim H = 2$ and $t > 0$, $f_0$ is the unique maximizer up to a global unimodular factor.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(a) For the lower bound, restricting $f(A)$ to $\cM_j$ yields $\|f(A)\| \ge \|f_j(A|_{\cM_j})\|$, whence $K(A, D_1 \sqcup D_2) \ge \max(K_1, K_2)$. Next, test the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2} \in \cA(\overline{D_1 \sqcup D_2})$, which satisfies $f_0(A) = P_1 - P_2 = 2P_1 - I$. Take any unit vectors $u_1 \in \cM_1$, $u_2 \in \cM_2$ with $\langle u_1, u_2 \rangle = \gamma \in [0, \cos\theta]$ (up to multiplying $u_2$ by a unimodular phase). Setting $x_\pm := u_1 \pm u_2$, we compute $\|x_-\|^2 = 2(1 - \gamma)$ and $\|f_0(A) x_-\|^2 = \|u_1 + u_2\|^2 = 2(1 + \gamma)$, so
+(a) Restricting $f(A)$ to $\cM_j$ yields $\|f(A)\| \ge \|f_j(A|_{\cM_j})\|$, whence $K(A, \Omega_1 \sqcup \Omega_2) \ge \max(K_1, K_2)$. Testing the locally constant function $f_0 = \mathbf{1}_{\Omega_1} - \mathbf{1}_{\Omega_2} \in \cA(\overline{\Omega_1 \sqcup \Omega_2})$ ($f_0(A) = P_1 - P_2$) on vectors $x_- = u_1 - u_2$ with unit $u_j \in \cM_j$ and $\langle u_1, u_2 \rangle = \gamma \in [0, \cos\theta]$ gives $\|x_-\|^2 = 2(1 - \gamma)$ and $\|f_0(A)x_-\|^2 = \|u_1 + u_2\|^2 = 2(1 + \gamma)$, so
 \[
-\|f_0(A)\|^2 \ge \sup_{0 \le \gamma < \cos\theta} \frac{1 + \gamma}{1 - \gamma} = \frac{1 + \cos\theta}{1 - \cos\theta} = \cot^2\Bigl(\frac{\theta}{2}\Bigr) = \bigl(t + \sqrt{1 + t^2}\bigr)^2.
+K(A, \Omega_1 \sqcup \Omega_2)^2 \ge \|f_0(A)\|^2 \ge \sup_{0 \le \gamma < \cos\theta} \frac{1 + \gamma}{1 - \gamma} = \frac{1 + \cos\theta}{1 - \cos\theta} = \bigl(t + \sqrt{1 + t^2}\bigr)^2,
 \]
-Hence $K(A, D_1 \sqcup D_2) \ge \|f_0(A)\| \ge t + \sqrt{1 + t^2}$, establishing the lower bound in \eqref{eq:friedrichs-sandwich}.
+establishing the lower bound in \eqref{eq:friedrichs-sandwich}.
 
-For the upper bound, let $f \in \cA(\overline{D_1 \sqcup D_2})$ with $\|f\|_{\infty} \le 1$, and let $x \in H \setminus \{0\}$. Decompose $x = x_1 + x_2$ with $x_j = P_j x \in \cM_j$, and set $p := \|x_1\| \ge 0$, $q := \|x_2\| \ge 0$, and $c := \cos\theta = t/\sqrt{1 + t^2} \in [0, 1)$. By definition of the Friedrichs angle, $\lvert \langle x_1, x_2 \rangle \rvert \le c p q$, so
-\[
-\|x\|^2 = \|x_1\|^2 + \|x_2\|^2 + 2\re\langle x_1, x_2 \rangle \ge p^2 + q^2 - 2c p q.
-\]
-On the other hand, $f(A)x = f_1(A|_{\cM_1})x_1 + f_2(A|_{\cM_2})x_2$ with $y_j := f_j(A|_{\cM_j})x_j \in \cM_j$ satisfying $\|y_j\| \le K_j \|x_j\| = K_j p$ (for $j=1$) and $\|y_2\| \le K_2 q$. Applying the Friedrichs-angle bound again to $y_1 \in \cM_1$ and $y_2 \in \cM_2$ yields
+For the upper bound, let $f \in \cA(\overline{\Omega_1 \sqcup \Omega_2})$ with $\|f\|_\infty \le 1$, and let $x \in H \setminus \{0\}$. Decompose $x = x_1 + x_2$ with $x_j = P_j x \in \cM_j$, and set $p := \|x_1\| \ge 0$, $q := \|x_2\| \ge 0$, and $c := \cos\theta = t/\sqrt{1 + t^2} \in [0, 1)$. By definition of the Friedrichs angle, $\lvert \langle x_1, x_2 \rangle \rvert \le c p q$, so $\|x\|^2 \ge p^2 + q^2 - 2c p q$. On the other hand, $y_j := f_j(A|_{\cM_j}) x_j \in \cM_j$ satisfies $\|y_1\| \le K_1 p$ and $\|y_2\| \le K_2 q$, so
 \[
 \|f(A)x\|^2 = \|y_1\|^2 + \|y_2\|^2 + 2\re\langle y_1, y_2 \rangle \le K_1^2 p^2 + K_2^2 q^2 + 2c K_1 K_2 p q.
 \]
-Therefore, $\|f(A)\|^2$ is bounded above by the largest generalized eigenvalue $\Lambda$ of the $2 \times 2$ real symmetric pencil
+Hence $\|f(A)\|^2$ is bounded above by the largest generalized eigenvalue $\Lambda_+$ of the $2 \times 2$ real symmetric pencil
 \[
 G_1 := \begin{pmatrix} K_1^2 & c K_1 K_2 \\ c K_1 K_2 & K_2^2 \end{pmatrix} \preceq \Lambda \begin{pmatrix} 1 & -c \\ -c & 1 \end{pmatrix} =: \Lambda G_0.
 \]
-Note that $G_0 \succ 0$ because $c = \cos\theta < 1$, with $\det(G_0) = 1 - c^2 = \sin^2\theta = (1 + t^2)^{-1}$. Direct computation gives
-\[
-G_0^{-1} G_1 = \frac{1}{1 - c^2}\begin{pmatrix} K_1^2 + c^2 K_1 K_2 & c K_2(K_1 + K_2) \\ c K_1(K_1 + K_2) & K_2^2 + c^2 K_1 K_2 \end{pmatrix},
-\]
-whose trace and determinant are
+Since $c < 1$, $G_0 \succ 0$ with $\det(G_0) = 1 - c^2 = (1 + t^2)^{-1}$, and direct computation yields
 \[
 \operatorname{tr}(G_0^{-1} G_1) = \frac{K_1^2 + K_2^2 + 2c^2 K_1 K_2}{1 - c^2} = K_1^2 + K_2^2 + (K_1 + K_2)^2 t^2, \qquad
 \det(G_0^{-1} G_1) = K_1^2 K_2^2.
 \]
-To verify that the larger eigenvalue $\Lambda_+$ of $G_0^{-1} G_1$ equals $M(K_1, K_2; t)^2$, define
+Define
 \[
 M_2 := 2 M(K_1, K_2; t) = (K_1 + K_2)\sqrt{1 + t^2} + \sqrt{(K_1 - K_2)^2 + (K_1 + K_2)^2 t^2}.
 \]
@@ -436,55 +518,56 @@ Then the polynomial identity
 \[
 M_2^4 - 4\bigl(K_1^2 + K_2^2 + (K_1 + K_2)^2 t^2\bigr) M_2^2 + 16 K_1^2 K_2^2 = 0
 \]
-holds identically (certified in Lean as \texttt{friedrichs\_pencil\_identity}). Since $M_2^2 > 2(K_1^2 + K_2^2 + (K_1 + K_2)^2 t^2)$, we have $M(K_1, K_2; t)^2 = \Lambda_+$, proving $\|f(A)\| \le M(K_1, K_2; t)$ and hence \eqref{eq:friedrichs-sandwich}.
+holds identically (certified in Lean as \texttt{friedrichs\_pencil\_identity}), and $M_2^2 > 2(K_1^2 + K_2^2 + (K_1 + K_2)^2 t^2)$, so $M(K_1, K_2; t)^2 = \Lambda_+$, proving $\|f(A)\| \le M(K_1, K_2; t)$.
 
-(b) Fix $K_1, K_2 \ge 1$ and $\theta \in (0, \pi/2]$ with $c = \cos\theta$, $s = \sin\theta$. Set
-\[
-A_j := \begin{pmatrix} c_j & r_j K_j \\ 0 & c_j \end{pmatrix} \in \C^{2 \times 2} \quad (j = 1, 2), \qquad
-V := \begin{pmatrix} 1 & 0 & c & 0 \\ 0 & 1 & 0 & -c \\ 0 & 0 & s & 0 \\ 0 & 0 & 0 & s \end{pmatrix} \in \C^{4 \times 4},
-\]
-and define $A := V \mathrm{diag}(A_1, A_2) V^{-1}$. The columns $v_1, v_2$ of $V$ form an orthonormal basis of $\cM_1 = \Ran(P_1)$ and the columns $v_3, v_4$ form an orthonormal basis of $\cM_2 = \Ran(P_2)$, with cross-Gram matrix
-\[
-\begin{pmatrix} \langle v_3, v_1 \rangle & \langle v_4, v_1 \rangle \\ \langle v_3, v_2 \rangle & \langle v_4, v_2 \rangle \end{pmatrix} = \begin{pmatrix} c & 0 \\ 0 & -c \end{pmatrix}.
-\]
-Hence the Friedrichs angle between $\cM_1$ and $\cM_2$ equals $\theta$ exactly. Moreover, for each $j \in \{1, 2\}$ and any $f_j \in \cA(\overline{D_j})$ with $\|f_j\|_{\infty, D_j} \le 1$, writing $\alpha = \lvert f_j(c_j) \rvert \in [0, 1]$ and $\lvert f_j'(c_j) \rvert \le (1 - \alpha^2)/r_j$ (Schwarz-Pick), the $2 \times 2$ matrix $f_j(A_j) = \left(\begin{smallmatrix} f_j(c_j) & r_j K_j f_j'(c_j) \\ 0 & f_j(c_j) \end{smallmatrix}\right)$ has spectral norm squared bounded by
+(b) Fix $K_1, K_2 \ge 1$ and $\theta \in (0, \pi/2]$ with $c = \cos\theta$, $s = \sin\theta$. Set $A_j := \left(\begin{smallmatrix} c_j & r_j K_j \\ 0 & c_j \end{smallmatrix}\right) \in \C^{2 \times 2}$ ($j = 1, 2$). For any $f_j \in \cA(\overline{D_j})$ with $\|f_j\|_{\infty, D_j} \le 1$, writing $\alpha = \lvert f_j(c_j) \rvert \in [0, 1]$ and $\lvert f_j'(c_j) \rvert \le (1 - \alpha^2)/r_j$ (Schwarz-Pick), the $2 \times 2$ matrix $f_j(A_j) = \left(\begin{smallmatrix} f_j(c_j) & r_j K_j f_j'(c_j) \\ 0 & f_j(c_j) \end{smallmatrix}\right)$ has spectral norm squared bounded by
 \[
 \frac{2\alpha^2 + K_j^2(1 - \alpha^2)^2 + \sqrt{\bigl(K_j^2(1 - \alpha^2)^2\bigr)^2 + 4\alpha^2 K_j^2(1 - \alpha^2)^2}}{2} \le K_j^2,
 \]
-since $K_j^2(1 - \alpha^2)^2 + 4\alpha^2 \le K_j^2(1 + \alpha^2)^2$ for all $K_j \ge 1$ and $\alpha \in [0, 1]$ (certified in Lean as \texttt{jordan\_disk\_spectral\_constant}), with equality at $f_j^*(z) := (z - c_j)/r_j$. Thus $K(A|_{\cM_j}, D_j) = K_j$, and $W(A_j) = \overline{D(c_j, r_j K_j/2)} \subseteq \overline{D_j}$ whenever $K_j \le 2$.
+since $K_j^2(1 - \alpha^2)^2 + 4\alpha^2 \le K_j^2(1 + \alpha^2)^2$ for all $K_j \ge 1$ and $\alpha \in [0, 1]$ (certified in Lean as \texttt{jordan\_disk\_spectral\_constant}), with equality at $f_j^*(z) := (z - c_j)/r_j$. Thus $K(A_j, D_j) = K_j$, and $W(A_j) = \overline{D(c_j, r_j K_j/2)} \subseteq \overline{D_j}$ whenever $K_j \le 2$.
 
-Now test $f^* \in \cA(\overline{D_1 \sqcup D_2})$ defined by $f^*|_{D_1}(z) = (z - c_1)/r_1$ and $f^*|_{D_2}(z) = (z - c_2)/r_2$, which has $\|f^*\|_\infty = 1$, $f^*(A) v_2 = K_1 v_1$, and $f^*(A) v_4 = K_2 v_3$. Take any real vector $x = p v_2 + q v_4$ ($p, q \ge 0$). Because $\langle v_2, v_4 \rangle = -c$ while $\langle v_1, v_3 \rangle = +c$, we obtain identically
+For (i), set
 \[
-\|x\|^2 = p^2 + q^2 - 2c p q, \qquad
-\|f^*(A) x\|^2 = \|K_1 p v_1 + K_2 q v_3\|^2 = K_1^2 p^2 + K_2^2 q^2 + 2c K_1 K_2 p q.
+V := \begin{pmatrix} 1 & 0 & c & 0 \\ 0 & 1 & 0 & -c \\ 0 & 0 & s & 0 \\ 0 & 0 & 0 & s \end{pmatrix} \in \C^{4 \times 4}, \qquad
+A_{\mathrm{up}} := V \mathrm{diag}(A_1, A_2) V^{-1}.
 \]
-Choosing $(p, q)$ to be the positive eigenvector of $G_0^{-1} G_1$ for $\Lambda_+ = M(K_1, K_2; t)^2$ achieves $\|f^*(A)x\|/\|x\| = M(K_1, K_2; t)$, proving $K(A, D_1 \sqcup D_2) = M(K_1, K_2; t)$.
+The columns $v_1, v_2$ of $V$ form an orthonormal basis of $\cM_1$ and $v_3, v_4$ form an orthonormal basis of $\cM_2$, with cross-Gram matrix $\mathrm{diag}(c, -c)$, so the Friedrichs angle between $\cM_1$ and $\cM_2$ equals $\theta$ and $K(A_{\mathrm{up}}|_{\cM_j}, D_j) = K(A_j, D_j) = K_j$. Testing $f^* \in \cA(\overline{D_1 \sqcup D_2})$ with $f^*|_{D_j}(z) = (z - c_j)/r_j$ on real vectors $x = p v_2 + q v_4$ ($p, q \ge 0$) gives $\|x\|^2 = p^2 + q^2 - 2c p q$ and $\|f^*(A_{\mathrm{up}}) x\|^2 = \|K_1 p v_1 + K_2 q v_3\|^2 = K_1^2 p^2 + K_2^2 q^2 + 2c K_1 K_2 p q$. Choosing $(p, q)$ to be the positive eigenvector of $G_0^{-1} G_1$ for $\Lambda_+ = M(K_1, K_2; t)^2$ achieves $\|f^*(A_{\mathrm{up}})x\|/\|x\| = M(K_1, K_2; t)$.
 
-(c) Setting $K_1 = K_2 = 1$ in \eqref{eq:M-friedrichs} gives $M(1, 1; t) = \sqrt{1 + t^2} + t = \cot(\theta/2)$, matching the lower bound in \eqref{eq:friedrichs-sandwich} attained by $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$. When $\dim H = 2$ and $t > 0$, up to unitary equivalence $f(A) = \left(\begin{smallmatrix} w_1 & t(w_2 - w_1) \\ 0 & w_2 \end{smallmatrix}\right)$ with $\lvert w_1 \rvert, \lvert w_2 \rvert \le 1$; entrywise domination gives $\|f(A)\| \le \|\left(\begin{smallmatrix} 1 & 2t \\ 0 & 1 \end{smallmatrix}\right)\| = t + \sqrt{1 + t^2}$, with equality if and only if $\lvert w_1 \rvert = \lvert w_2 \rvert = 1$ and $\lvert w_2 - w_1 \rvert = 2$ (hence $w_2 = -w_1$, forcing $f = w_1 f_0$ by the maximum modulus principle on each disk).
+For (ii), define the $2 \times 2$ angle block $A_{\mathrm{ang}}(\theta) := \left(\begin{smallmatrix} c_1 & (c_2 - c_1)t \\ 0 & c_2 \end{smallmatrix}\right)$ (whose eigenspaces are spanned by $(1, 0)^T$ and $(c, s)^T$, at angle $\theta$, with $K(A_{\mathrm{ang}}(\theta), D_1 \sqcup D_2) = t + \sqrt{1 + t^2}$), and take the orthogonal direct sum
+\[
+A_{\mathrm{low}} := A_1 \oplus A_2 \oplus A_{\mathrm{ang}}(\theta) \in \C^{6 \times 6}.
+\]
+Then $\cM_1 = \C^2 \oplus \{0\} \oplus \C e_5$ and $\cM_2 = \{0\} \oplus \C^2 \oplus \C(c e_5 + s e_6)$ have exact Friedrichs angle $\theta$, $A_{\mathrm{low}}|_{\cM_j}$ is unitarily equivalent to $A_j \oplus (c_j)$ (hence $K(A_{\mathrm{low}}|_{\cM_j}, D_j) = \max(K_j, 1) = K_j$ and $W(A_{\mathrm{low}}|_{\cM_j}) = W(A_j) \subseteq \overline{D_j}$ whenever $K_j \le 2$), and for every $f \in \cA(\overline{D_1 \sqcup D_2})$,
+\[
+\|f(A_{\mathrm{low}})\| = \max\bigl(\|f_1(A_1)\|,\ \|f_2(A_2)\|,\ \|f(A_{\mathrm{ang}}(\theta))\|\bigr),
+\]
+so $K(A_{\mathrm{low}}, D_1 \sqcup D_2) = \max(K_1, K_2, t + \sqrt{1 + t^2})$.
+
+(c) Setting $K_1 = K_2 = 1$ in \eqref{eq:M-friedrichs} gives $M(1, 1; t) = t + \sqrt{1 + t^2} = \cot(\theta/2)$, matching the lower bound attained by $f_0 = \mathbf{1}_{\Omega_1} - \mathbf{1}_{\Omega_2}$. When $\dim H = 2$ and $t > 0$, up to unitary equivalence $f(A) = \left(\begin{smallmatrix} w_1 & t(w_2 - w_1) \\ 0 & w_2 \end{smallmatrix}\right)$ with $\lvert w_1 \rvert, \lvert w_2 \rvert \le 1$; entrywise domination gives $\|f(A)\| \le \|\left(\begin{smallmatrix} 1 & 2t \\ 0 & 1 \end{smallmatrix}\right)\| = t + \sqrt{1 + t^2}$, with equality if and only if $\lvert w_1 \rvert = \lvert w_2 \rvert = 1$ and $w_2 = -w_1$, forcing $f = w_1 f_0$ by the maximum modulus principle on each component.
 \end{proof}
 
 \begin{remark}[Numerical illustration]
-For a $4 \times 4$ matrix with numerical-range blocks $K_1 = 2$, $K_2 = 1$ and Friedrichs cotangent $t = 3/4$ ($\theta = \arctan(4/3)$), Theorem~\ref{thm:friedrichs}(b) yields the exact spectral constant $K(A, D_1 \sqcup D_2) = M(2, 1; 3/4) = (15 + \sqrt{97})/8 = 3.10610722522451\ldots$ (certified in Appendix~\ref{app:certificates}). Note that as $\theta \to 0^+$ ($t \to \infty$), $M(K_1, K_2; t) = (K_1 + K_2)t + O(t^{-1})$ diverges linearly in $\|P_1\| = \csc\theta$, reflecting the blow-up of the Riesz projection when spectral subspaces coalesce.
+For numerical-range blocks $K_1 = 2$, $K_2 = 1$ and Friedrichs cotangent $t = 3/4$ ($\theta = \arctan(4/3)$), Theorem~\ref{thm:friedrichs}(b) yields exact upper attainment $K(A_{\mathrm{up}}, D_1 \sqcup D_2) = M(2, 1; 3/4) = (15 + \sqrt{97})/8 = 3.10610722522451\ldots$ (certified in Appendix~\ref{app:certificates}) and exact lower attainment $K(A_{\mathrm{low}}, D_1 \sqcup D_2) = \max(2, 1, 2) = 2$. As $\theta \to 0^+$ ($t \to \infty$), $M(K_1, K_2; t) = (K_1 + K_2)t + O(t^{-1})$ diverges linearly in $\|P_1\| = \csc\theta$.
 \end{remark}
 
-\section{Classification of Optimal Functions and Exact \texorpdfstring{$3 \times 3$}{3x3} Phase Dichotomy}
+\section{Optimal Functions on Disjoint Disks and Exact \texorpdfstring{$3 \times 3$}{3x3} Phase Dichotomy}
 \label{sec:optimal}
 
-We now address the final question of AIM Problem 1.8: \emph{``What is the optimal $f$, like in the case of the union of two disks?''} Theorem~\ref{thm:friedrichs}(c) already shows that whenever every spectral block is contractive ($K_j = 1$), the locally constant sign function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ is optimal. Once any spectral block is non-normal (even a single $2 \times 2$ Jordan block), optimal functions exhibit genuinely rich Blaschke structure and phase transitions.
+Theorem~\ref{thm:friedrichs}(c) shows that whenever every spectral block is contractive ($K_j = 1$), the locally constant sign function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ is optimal. Once a spectral block is non-normal (even a single $2 \times 2$ Jordan block), optimal functions exhibit genuinely non-constant Blaschke structure and coupling-dependent phase transitions. We first record the multi-disk reduction to piecewise finite Blaschke products, which follows from classical Pick-Nevanlinna and Caratheodory-Schur theory \cite{Garnett2007,Crouzeix2004}, and then establish an exact phase dichotomy in $\C^{3 \times 3}$.
 
-\begin{theorem}[Finite-dimensional Blaschke degree bound and $3 \times 3$ phase dichotomy]
+\begin{theorem}[Piecewise Blaschke reduction and exact $3 \times 3$ phase dichotomy]
 \label{thm:optimal}
 Let $\Omega = \bigsqcup_{j=1}^m D(c_j, r_j)$ be a union of $m \ge 2$ pairwise disjoint open disks \eqref{eq:omega-disks}.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-\item \textbf{Piecewise finite Blaschke optimality.} Let $A \in \C^{d \times d}$ have $\Sp(A) \subset \Omega$ with nonzero Riesz spectral subspaces $\cM_j = \Ran(P_j)$ of dimensions $d_j \ge 1$ ($\sum_{j=1}^m d_j = d$), and let $\mu_j \in \{1, \dots, d_j\}$ denote the degree of the minimal polynomial of $A|_{\cM_j}$. Then $K(A, \Omega)$ is attained by a function $f^* \in \cA(\overline{\Omega})$ whose restriction $f^*|_{D_j}$ is a finite Blaschke product on $D_j$ of degree at most $\mu_j - 1 \le d_j - 1$ for every $j = 1, \dots, m$. In particular, $f^*|_{D_j}$ is a unimodular constant whenever $\mu_j = 1$ (and hence whenever $d_j = 1$).
+\item \textbf{Multi-disk Pick-Blaschke degree bound \cite{Garnett2007,Crouzeix2004}.} Let $A \in \C^{d \times d}$ have $\Sp(A) \subset \Omega$ with nonzero Riesz subspaces $\cM_j = \Ran(P_j)$ of dimensions $d_j \ge 1$ ($\sum_{j=1}^m d_j = d$), and let $\mu_j \in \{1, \dots, d_j\}$ denote the degree of the minimal polynomial of $A|_{\cM_j}$. Then $K(A, \Omega)$ is attained by a function $f^* \in \cA(\overline{\Omega})$ whose restriction $f^*|_{D_j}$ is a finite Blaschke product on $D_j$ of degree at most $\mu_j - 1 \le d_j - 1$ for every $j = 1, \dots, m$ (in particular, unimodular constant whenever $\mu_j = 1$).
 
-\item \textbf{Exact $3 \times 3$ phase dichotomy.} On $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ ($a > 1$), consider the $2 \times 2$ numerical-range block $A_1 = \left(\begin{smallmatrix} -a & 2 \\ 0 & -a \end{smallmatrix}\right)$ (so $W(A_1) = \overline{D(-a, 1)}$ and $K(A_1, D_1) = 2$) and the $1 \times 1$ block $A_2 = (a)$ ($K(A_2, D_2) = 1$), coupled via $A = V \mathrm{diag}(A_1, A_2) V^{-1}$ with $V = \left(\begin{smallmatrix} I_2 & C \\ 0 & 1 \end{smallmatrix}\right)$ at Friedrichs cotangent $t = \|C\|_2 \ge 0$ in the two canonical basis directions:
+\item \textbf{Exact $3 \times 3$ phase dichotomy.} On $\Omega_a = D(-a, 1) \sqcup D(a, 1)$ ($a > 1$), couple the $2 \times 2$ numerical-range block $A_1 = \left(\begin{smallmatrix} -a & 2 \\ 0 & -a \end{smallmatrix}\right)$ ($W(A_1) = \overline{D(-a, 1)}$, $K(A_1, D_1) = 2$) to the $1 \times 1$ block $A_2 = (a)$ ($K(A_2, D_2) = 1$) via $A = V \mathrm{diag}(A_1, A_2) V^{-1}$ with $V = \left(\begin{smallmatrix} I_2 & C \\ 0 & 1 \end{smallmatrix}\right)$ at Friedrichs cotangent $t = \|C\|_2 \ge 0$ in the two canonical basis directions:
 \begin{equation}
 \label{eq:A1-A2}
 A^{(1)}(t) := \begin{pmatrix} -a & 2 & 2at \\ 0 & -a & 0 \\ 0 & 0 & a \end{pmatrix} \ \bigl(C = (t, 0)^T\bigr), \quad
 A^{(2)}(t) := \begin{pmatrix} -a & 2 & -2t \\ 0 & -a & 2at \\ 0 & 0 & a \end{pmatrix} \ \bigl(C = (0, t)^T\bigr).
 \end{equation}
-For both $k \in \{1, 2\}$ and all $t \ge 0$, $K(A^{(k)}(t), \Omega_a)$ is attained within the one-parameter real Mobius family $f_\alpha|_{D_1}(z) = \frac{\alpha + (z + a)}{1 + \alpha(z + a)}$, $f_\alpha|_{D_2} \equiv -1$ ($\alpha \in [0, 1]$), where $\alpha = 1$ corresponds to the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ of norm $\|f_0(A^{(k)}(t))\| = t + \sqrt{1 + t^2}$. Furthermore:
+For both $k \in \{1, 2\}$ and all $t \ge 0$, $K(A^{(k)}(t), \Omega_a)$ is attained within the one-parameter real Mobius family $f_\alpha|_{D_1}(z) = \frac{\alpha + (z + a)}{1 + \alpha(z + a)}$, $f_\alpha|_{D_2} \equiv -1$ ($\alpha \in [0, 1]$), where $\alpha = 1$ gives $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ of norm $\|f_0(A^{(k)}(t))\| = t + \sqrt{1 + t^2}$. Furthermore:
 \begin{enumerate}[label=(\roman*), leftmargin=1.8em]
 \item \textbf{Case 1 (Eigenvector coupling $A^{(1)}(t)$: sharp first-order phase transition).} Define the exact critical coupling and coexistence parameter
 \begin{equation}
@@ -494,7 +577,7 @@ t_c := 4\sqrt{\frac{19\sqrt{19} - 82}{15}}, \qquad
 \end{equation}
 with coexistence norm $\sqrt{L_c} := t_c + \sqrt{1 + t_c^2}$. Then:
 \begin{itemize}[leftmargin=1.4em]
-\item For $0 \le t < t_c$, $K(A^{(1)}(t), \Omega_a) > t + \sqrt{1 + t^2}$, and every optimal function is a strictly non-constant degree-1 Blaschke product on $D_1$ (attained in the real Mobius family at some $\alpha_1^*(t) \in [0, 1)$);
+\item For $0 \le t < t_c$, $K(A^{(1)}(t), \Omega_a) > t + \sqrt{1 + t^2}$, and every optimal function $f \in \cA(\overline{\Omega_a})$ has restriction $f|_{D_1}$ equal to a strictly non-constant degree-1 Blaschke product;
 \item At $t = t_c$, there is exact phase coexistence: $K(A^{(1)}(t_c), \Omega_a) = \sqrt{L_c}$ is attained simultaneously by the degree-1 Blaschke extremal $f_{\alpha_c}$ and by the locally constant function $f_0$;
 \item For all $t > t_c$, $K(A^{(1)}(t), \Omega_a) = t + \sqrt{1 + t^2}$, and the locally constant function $f_0 = \mathbf{1}_{D_1} - \mathbf{1}_{D_2}$ is the unique optimal function up to a global unimodular factor.
 \end{itemize}
@@ -503,7 +586,7 @@ with coexistence norm $\sqrt{L_c} := t_c + \sqrt{1 + t_c^2}$. Then:
 \label{eq:case2-dom}
 K(A^{(2)}(t), \Omega_a) \ge \|f_0^{\mathrm{Bl}}(A^{(2)}(t))\| \ge \sqrt{4 + 5t^2} > t + \sqrt{1 + t^2} = \|f_0(A^{(2)}(t))\|,
 \end{equation}
-where $f_0^{\mathrm{Bl}} = f_{\alpha=0}$. Every optimal function is a strictly non-constant degree-1 Blaschke product on $D_1$ for all $t \ge 0$, and as $t \to \infty$,
+where $f_0^{\mathrm{Bl}} = f_{\alpha=0}$. Every optimal function $f \in \cA(\overline{\Omega_a})$ has restriction $f|_{D_1}$ equal to a strictly non-constant degree-1 Blaschke product for all $t \ge 0$, and as $t \to \infty$,
 \begin{equation}
 \label{eq:case2-asymp}
 \lim_{t \to \infty} \frac{K(A^{(2)}(t), \Omega_a)}{t} = \frac{\sqrt{71 + 8\sqrt{2}}}{4} > 2, \qquad
@@ -514,96 +597,67 @@ where $f_0^{\mathrm{Bl}} = f_{\alpha=0}$. Every optimal function is a strictly n
 \end{theorem}
 
 \begin{proof}
-(a) Since $\Sp(A|_{\cM_j}) \subset D_j$ is compact, for any $h \in H^\infty(\Omega)$ with $\|h\|_{\infty, \Omega} \le 1$, the dilations $h^{(r)}_j(z) := h_j(c_j + r(z - c_j))$ ($r \in (0, 1)$) belong to $\cA(\overline{\Omega})$ with $\|h^{(r)}\|_{\infty, \Omega} \le 1$ and satisfy $h^{(r)}(A) \to h(A)$ as $r \to 1^-$. Thus $K(A, \Omega) = \sup\{\|h(A)\| : h \in H^\infty(\Omega),\ \|h\|_\infty \le 1\}$.
+(a) Since $\Sp(A|_{\cM_j}) \subset D_j$ is compact, radial dilations show $K(A, \Omega) = \sup\{\|h(A)\| : h \in H^\infty(\Omega),\ \|h\|_\infty \le 1\}$. After rescaling each $D_j \to \D$, $h_j(A|_{\cM_j})$ depends only on the Hermite interpolation jet of $h_j$ at the $\mu_j$ roots (with multiplicity) $\zeta_1, \dots, \zeta_{\mu_j} \in \D$ of the minimal polynomial of $A|_{\cM_j}$. By Montel's theorem, the image $\mathcal{J}_j \subset \C^{\mu_j}$ of the closed unit ball of $H^\infty(\D)$ under this jet map is compact and convex. Hence the continuous convex functional $(J_1, \dots, J_m) \mapsto \|h(A)\|$ on $\prod_{j=1}^m \mathcal{J}_j$ attains its maximum at an extreme point $(J_1^*, \dots, J_m^*)$ with $J_j^* \in \partial\mathcal{J}_j$. By the classical Schur-Pick-Nevanlinna theorem \cite[Ch.~I]{Garnett2007} (inductive Schur reduction on $n = \mu_j$: a boundary jet with $\lvert h(\zeta_1) \rvert < 1$ reduces via $h_1(w) = \frac{h(w) - w_1}{1 - \overline{w_1}h(w)}\frac{1 - \overline{\zeta_1}w}{w - \zeta_1}$ to a boundary jet on $n - 1$ nodes because the inverse map is a local diffeomorphism on $\{\lvert w_1 \rvert < 1\}$), every $J_j^* \in \partial\mathcal{J}_j$ is uniquely realized by a finite Blaschke product on $D_j$ of degree at most $\mu_j - 1 \le d_j - 1$, which is holomorphic on a neighborhood of $\overline{D_j}$ and thus lies in $\cA(\overline{\Omega})$.
 
-For each $j \in \{1, \dots, m\}$, after affine rescaling $D_j \to \D$, the operator $h_j(A|_{\cM_j})$ depends solely on the Hermite interpolation jet of $h_j$ at the $\mu_j$ roots (counted with multiplicity) $\zeta_1, \dots, \zeta_{\mu_j} \in \D$ of the minimal polynomial of $A|_{\cM_j}$. Let $\mathcal{J}_j \subset \C^{\mu_j}$ denote the image of the closed unit ball of $H^\infty(\D)$ under this Hermite jet map. By Montel's normal-families theorem, $\mathcal{J}_j$ is compact and convex. Consequently, the continuous convex functional $(J_1, \dots, J_m) \mapsto \|h(A)\|$ on $\prod_{j=1}^m \mathcal{J}_j$ attains its maximum at an extreme point $(J_1^*, \dots, J_m^*)$, where each $J_j^* \in \partial \mathcal{J}_j$.
-
-We prove by induction on $n = \mu_j \ge 1$ that every boundary point $J^* \in \partial \mathcal{J}(\zeta_1, \dots, \zeta_n)$ of the $n$-node Hermite-Pick body is realized by a finite Blaschke product on $\D$ of degree at most $n - 1$. For $n = 1$, $\mathcal{J}(\zeta_1) = \overline{\D}$, so $J^* \in \partial\D$ is realized by the constant unimodular Blaschke product of degree $0$. For $n \ge 2$, let $h \in H^\infty(\D)$ ($\|h\|_\infty \le 1$) realize $J^*$ and set $w_1 := h(\zeta_1)$. If $\lvert w_1 \rvert = 1$, then $h \equiv w_1$ (degree $0 \le n - 1$) by the maximum modulus principle. If $\lvert w_1 \rvert < 1$, form the Schur transform
-\[
-h_1(w) := \frac{h(w) - w_1}{1 - \overline{w_1} h(w)} \cdot \frac{1 - \overline{\zeta_1} w}{w - \zeta_1}.
-\]
-By the Schwarz-Pick lemma, $\|h_1\|_\infty \le 1$, and on the open region $\{\lvert w_1 \rvert < 1\}$ the inverse map $(w_1, \text{jet of } h_1 \text{ at } (\zeta_2, \dots, \zeta_n)) \mapsto \text{jet of } h \text{ at } (\zeta_1, \dots, \zeta_n)$ is a smooth diffeomorphism onto its image. If the jet of $h_1$ lay in the interior of $\mathcal{J}(\zeta_2, \dots, \zeta_n)$, then $J^*$ would lie in the interior of $\mathcal{J}(\zeta_1, \dots, \zeta_n)$, contradicting $J^* \in \partial \mathcal{J}(\zeta_1, \dots, \zeta_n)$. Thus the jet of $h_1$ lies on $\partial\mathcal{J}(\zeta_2, \dots, \zeta_n)$. By the induction hypothesis, $h_1$ may be replaced by a finite Blaschke product $B_1$ of degree at most $n - 2$, and inverting the Schur transform yields
-\[
-B(w) := \frac{w_1 + \frac{w - \zeta_1}{1 - \overline{\zeta_1} w} B_1(w)}{1 + \overline{w_1}\frac{w - \zeta_1}{1 - \overline{\zeta_1} w} B_1(w)},
-\]
-a finite Blaschke product of degree $\deg(B_1) + 1 \le n - 1$ matching $J^*$. Finally, every finite Blaschke product on $D_j$ is holomorphic in a neighborhood of $\overline{D_j}$ and hence lies in $\cA(\overline{\Omega})$.
-
-(b) For $A = V \mathrm{diag}(A_1, A_2) V^{-1}$ and any $f \in \cA(\overline{\Omega_a})$ with $\|f\|_\infty \le 1$, write $w_0 = f_1(-a)$, $w_1 = f_1'(-a)$, and $w_2 = f_2(a)$, so that $\alpha := \lvert w_0 \rvert \in [0, 1]$, $\lvert w_1 \rvert \le 1 - \alpha^2$ (Schwarz-Pick), and $\lvert w_2 \rvert \le 1$. Computing $f(A) = V \mathrm{diag}(f_1(A_1), f_2(A_2)) V^{-1}$ and conjugating by the diagonal unitary $D := \mathrm{diag}(1, 1, -1)$ gives
-\[
-D f(A^{(1)}(t)) D = \begin{pmatrix} w_0 & 2w_1 & t(w_0 - w_2) \\ 0 & w_0 & 0 \\ 0 & 0 & w_2 \end{pmatrix}, \qquad
-D f(A^{(2)}(t)) D = \begin{pmatrix} w_0 & 2w_1 & 2t w_1 \\ 0 & w_0 & t(w_0 - w_2) \\ 0 & 0 & w_2 \end{pmatrix}.
-\]
-For any matrix $X$, $\|X\| \le \|\lvert X \rvert\|$ where $\lvert X \rvert$ denotes the entrywise modulus matrix. Since $\lvert w_0 \rvert = \alpha$, $\lvert 2w_1 \rvert \le 2(1 - \alpha^2)$, $\lvert t(w_0 - w_2) \rvert \le t(\alpha + 1)$, $\lvert 2tw_1 \rvert \le 2t(1 - \alpha^2)$, and $\lvert w_2 \rvert \le 1$, entrywise monotonicity of the spectral norm on nonnegative matrices gives $\|f(A^{(k)}(t))\| \le \|N_k(\alpha, t)\|$ for $k \in \{1, 2\}$, where
+(b) For any $f \in \cA(\overline{\Omega_a})$ with $\|f\|_\infty \le 1$, write $w_0 = f_1(-a)$, $w_1 = f_1'(-a)$, and $w_2 = f_2(a)$, so $\alpha := \lvert w_0 \rvert \in [0, 1]$, $\lvert w_1 \rvert \le 1 - \alpha^2$ (Schwarz-Pick), and $\lvert w_2 \rvert \le 1$. Computing $f(A) = V \mathrm{diag}(f_1(A_1), f_2(A_2)) V^{-1}$ and conjugating by the diagonal unitary $D := \mathrm{diag}(1, 1, -1)$ gives
+\begin{align*}
+M_1^{\mathrm{c}}(w_0, w_1, w_2) &:= D f(A^{(1)}(t)) D = \begin{pmatrix} w_0 & 2w_1 & t(w_0 - w_2) \\ 0 & w_0 & 0 \\ 0 & 0 & w_2 \end{pmatrix}, \\
+M_2^{\mathrm{c}}(w_0, w_1, w_2) &:= D f(A^{(2)}(t)) D = \begin{pmatrix} w_0 & 2w_1 & 2t w_1 \\ 0 & w_0 & t(w_0 - w_2) \\ 0 & 0 & w_2 \end{pmatrix}.
+\end{align*}
+Entrywise domination $\|X\| \le \|\lvert X \rvert\|$ gives $\|f(A^{(k)}(t))\| \le \|N_k(\alpha, t)\|$ ($k = 1, 2$), where
 \[
 N_1(\alpha, t) := \begin{pmatrix} \alpha & 2(1-\alpha^2) & t(\alpha+1) \\ 0 & \alpha & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad
 N_2(\alpha, t) := \begin{pmatrix} \alpha & 2(1-\alpha^2) & 2t(1-\alpha^2) \\ 0 & \alpha & t(\alpha+1) \\ 0 & 0 & 1 \end{pmatrix}.
 \]
-Because the third row of $N_k(\alpha, t)$ has only its $(3, 3)$ entry nonzero, left multiplication by the unitary $D$ flips only that entry from $1$ to $-1$, yielding $M_k(\alpha, t) := D N_k(\alpha, t) = D f_\alpha(A^{(k)}(t)) D$ with $\|M_k(\alpha, t)\| = \|N_k(\alpha, t)\|$. Consequently,
-\[
-K(A^{(k)}(t), \Omega_a) = \max_{\alpha \in [0, 1]} \|M_k(\alpha, t)\| \qquad (k = 1, 2).
-\]
-At $\alpha = 1$, $f_1 \equiv 1$ and $f_2 \equiv -1$, so $f_{\alpha=1} = f_0$ and $\|M_k(1, t)\| = \|\left(\begin{smallmatrix} 1 & 2t \\ 0 & -1 \end{smallmatrix}\right)\| = t + \sqrt{1 + t^2}$ for both $k = 1, 2$.
+Because the third row of $N_k(\alpha, t)$ has only its $(3, 3)$ entry nonzero, left multiplication by the unitary $D$ yields $M_k(\alpha, t) := D N_k(\alpha, t) = D f_\alpha(A^{(k)}(t)) D$ with $\|M_k(\alpha, t)\| = \|N_k(\alpha, t)\|$. Thus $K(A^{(k)}(t), \Omega_a) = \max_{\alpha \in [0, 1]} \|M_k(\alpha, t)\|$, and at $\alpha = 1$ we have $f_{\alpha=1} = f_0$ with $\|M_k(1, t)\| = t + \sqrt{1 + t^2}$.
 
-\emph{Proof of (i) (Case 1).} At $t = 0$, $\|M_1(0, 0)\| = 2 > 1 = \|f_0\|$. Fix $t > 0$ and set $L := (t + \sqrt{1 + t^2})^2 > 1$, so that $4 L t^2 = (L - 1)^2$. The Hermitian matrix $M_1(\alpha, t) M_1(\alpha, t)^T$ has arrowhead structure
+We first establish the general degree-1 Blaschke necessity lemma for both cases: whenever $K(A^{(k)}(t), \Omega_a) > t + \sqrt{1 + t^2}$, \emph{every} optimal function $f \in \cA(\overline{\Omega_a})$ satisfies $\lvert w_0 \rvert < 1$ and $\lvert w_1 \rvert = 1 - \lvert w_0 \rvert^2$ (hence $f|_{D_1}$ is a strictly non-constant degree-1 Blaschke product by the equality case of the Schwarz-Pick lemma). Indeed, if $\lvert w_0 \rvert = 1$, then $w_1 = 0$ and $\|f(A^{(k)}(t))\| \le \|M_k(1, t)\| = t + \sqrt{1 + t^2} < K(A^{(k)}(t), \Omega_a)$. Thus $\alpha = \lvert w_0 \rvert < 1$. Now hold $(w_0, w_2)$ fixed and consider the convex function $\Phi(z) := \|M_k^{\mathrm{c}}(w_0, z, w_2)\|$ on the closed disk $R_\alpha := \{z \in \C : \lvert z \rvert \le 1 - \alpha^2\}$. Every point $z \in R_\alpha$ is realizable by a holomorphic function on $D_1$ of norm at most $1$ (namely $h(\zeta) = \frac{w_0 + \beta(\zeta + a)}{1 + \overline{w_0}\beta(\zeta + a)}$ with $\beta := z/(1 - \alpha^2) \in \overline{\D}$, which satisfies $h(-a) = w_0$ and $h'(-a) = z$), so $\Phi(z) \le M := K(A^{(k)}(t), \Omega_a)$ throughout $R_\alpha$. If an optimal function had $\lvert w_1 \rvert < 1 - \alpha^2$, then $w_1$ would be an interior maximizer of the convex function $\Phi$ on $R_\alpha$, forcing $\Phi \equiv M$ on the entire disk $R_\alpha$ (since any boundary point lies on a chord through $w_1$). In particular, $\Phi(0) = M$. However, at $z = 0$ both $M_1^{\mathrm{c}}(w_0, 0, w_2)$ and $M_2^{\mathrm{c}}(w_0, 0, w_2)$ are unitarily equivalent to $\mathrm{diag}(w_0, \left(\begin{smallmatrix} w_0 & t(w_0 - w_2) \\ 0 & w_2 \end{smallmatrix}\right))$, whose spectral norm is at most $t + \sqrt{1 + t^2} < M$, a contradiction. Therefore $\lvert w_1 \rvert = 1 - \lvert w_0 \rvert^2$ for every maximizer, forcing $f|_{D_1}$ to be a strictly non-constant degree-1 Blaschke product.
+
+\emph{Proof of (i) (Case 1).} At $t = 0$, $\|M_1(0, 0)\| = 2 > 1 = \|f_0\|$. Fix $t > 0$ and set $L := (t + \sqrt{1 + t^2})^2 > 1$, so $4 L t^2 = (L - 1)^2$. The Hermitian matrix $M_1(\alpha, t) M_1(\alpha, t)^T$ has arrowhead structure
 \[
 M_1(\alpha, t) M_1(\alpha, t)^T = \begin{pmatrix} \alpha^2 + 4(1 - \alpha^2)^2 + t^2(\alpha + 1)^2 & 2\alpha(1 - \alpha^2) & -t(\alpha + 1) \\ 2\alpha(1 - \alpha^2) & \alpha^2 & 0 \\ -t(\alpha + 1) & 0 & 1 \end{pmatrix}.
 \]
-Because the bottom-right $2 \times 2$ principal submatrix of $L I_3 - M_1(\alpha, t) M_1(\alpha, t)^T$ is $\mathrm{diag}(L - \alpha^2, L - 1) \succ 0$ for every $\alpha \in [0, 1]$, Sylvester's criterion implies that $\|M_1(\alpha, t)\|^2 \le L$ if and only if the Schur complement is nonnegative:
+Because its bottom-right $2 \times 2$ block in $L I_3 - M_1 M_1^T$ is $\mathrm{diag}(L - \alpha^2, L - 1) \succ 0$ for every $\alpha \in [0, 1]$, Sylvester's criterion implies $\|M_1(\alpha, t)\|^2 \le L$ iff the Schur complement is nonnegative:
 \[
-L - \alpha^2 - 4(1 - \alpha^2)^2 - \frac{4\alpha^2(1 - \alpha^2)^2}{L - \alpha^2} - t^2(\alpha + 1)^2 - \frac{t^2(\alpha + 1)^2}{L - 1} \ge 0,
+L - \alpha^2 - \frac{4L(1 - \alpha^2)^2}{L - \alpha^2} - \frac{L t^2(\alpha + 1)^2}{L - 1} \ge 0,
 \]
-with strict inequality $<$ corresponding to $\|M_1(\alpha, t)\|^2 > L$ and strict inequality $>$ corresponding to $\|M_1(\alpha, t)\|^2 < L$. Combining the pairs of fractions and substituting $L t^2/(L - 1) = (L - 1)/4$, multiplication by $4(L - \alpha^2) > 0$ transforms this condition into $P(L, \alpha) \ge 0$, where
+with strict inequalities preserved. Substituting $L t^2/(L - 1) = (L - 1)/4$ and multiplying by $4(L - \alpha^2) > 0$ transforms this into $P(L, \alpha) \ge 0$, where (see \texttt{secular\_factorization\_P\_eq\_1\_minus\_a\_Q} in Lean)
 \[
 P(L, \alpha) := 4(L - \alpha^2)^2 - 16L(1 - \alpha^2)^2 - (L - 1)(L - \alpha^2)(\alpha + 1)^2 = (1 - \alpha)\,Q(L, \alpha),
 \]
-with the cubic polynomial (see \texttt{secular\_factorization\_P\_eq\_1\_minus\_a\_Q} in Lean)
 \[
 Q(L, \alpha) := L^2(\alpha + 3) + L(15\alpha^3 + 13\alpha^2 - 13\alpha - 15) - 3\alpha^3 - \alpha^2.
 \]
-We analyze $Q(L, \alpha)$ on $[0, 1]$ using two exact derivative bounds (both certified in Lean as \texttt{Q\_strict\_convexity\_and\_L\_monotonicity}):
+Two exact derivative bounds (certified by \texttt{Q\_strict\_convexity\_and\_L\_monotonicity} in Lean) determine the sign of $m(L) := \min_{\alpha \in [0, 1]} Q(L, \alpha)$:
 \begin{enumerate}[label=\arabic*., leftmargin=1.8em]
-\item For all $L \ge 1$ and $\alpha \in [0, 1]$, $\partial_\alpha^2 Q(L, \alpha) = 2\bigl((45L - 9)\alpha + (13L - 1)\bigr) > 0$, so $\alpha \mapsto Q(L, \alpha)$ is strictly convex on $[0, 1]$.
-\item For $1 < L \le 5$, $Q(L, 0) = 3L(L - 5) \le 0$ and $\partial_\alpha Q(L, 0) = L(L - 13) < 0$, so $m(L) := \min_{\alpha \in [0, 1]} Q(L, \alpha) < 0$.
+\item For all $L \ge 1$ and $\alpha \in [0, 1]$, $\partial_\alpha^2 Q(L, \alpha) = 2((45L - 9)\alpha + (13L - 1)) > 0$, so $Q(L, \cdot)$ is strictly convex on $[0, 1]$.
+\item For $1 < L \le 5$, $Q(L, 0) = 3L(L - 5) \le 0$ and $\partial_\alpha Q(L, 0) = L(L - 13) < 0$, so $m(L) < 0$.
 \item For all $L \ge 5$ and $\alpha \in [0, 1]$, $\partial_L Q(L, \alpha) = 2L(\alpha + 3) + 15\alpha^3 + 13\alpha^2 - 13\alpha - 15 \ge 12 > 0$. Since $Q(L, \alpha) \ge 3L^2 - 28L - 4 \to +\infty$ uniformly on $[0, 1]$, $m(L)$ is continuous and strictly increasing on $[5, \infty)$ with $m(5) < 0$ and $\lim_{L \to \infty} m(L) = +\infty$.
 \end{enumerate}
-Hence there is a unique $L_c > 5$ (and unique $t_c = (L_c - 1)/(2\sqrt{L_c}) > 2/\sqrt{5}$) at which $m(L_c) = 0$. Since $Q(L_c, 0) = 3L_c(L_c - 5) > 0$ and $Q(L_c, 1) = 4(L_c^2 - 1) > 0$, the minimum $m(L_c) = 0$ is attained at a unique interior double root $\alpha_c \in (0, 1)$ solving $Q(L_c, \alpha_c) = \partial_\alpha Q(L_c, \alpha_c) = 0$.
-
-Eliminating $\alpha$ via the discriminant of the cubic $Q(L, \cdot)$ (certified by exact rational arithmetic in Appendix~\ref{app:certificates}) gives
+Hence there is a unique $L_c > 5$ (and unique $t_c = (L_c - 1)/(2\sqrt{L_c}) > 2/\sqrt{5}$) where $m(L_c) = 0$. Since $Q(L_c, 0) > 0$ and $Q(L_c, 1) > 0$, $m(L_c) = 0$ is attained at a unique interior double root $\alpha_c \in (0, 1)$ solving $Q(L_c, \alpha_c) = \partial_\alpha Q(L_c, \alpha_c) = 0$. Eliminating $\alpha$ via the cubic discriminant gives
 \[
 \operatorname{disc}_\alpha(Q(L, \cdot)) = -4 L (L - 1)^2 \bigl(15 L^4 + 10436 L^3 - 57766 L^2 + 10436 L + 15\bigr) = 0.
 \]
-Substituting $u = t^2$ via $4 L u = (L - 1)^2$ yields the exact reduction (certified in Lean as \texttt{palindromic\_quartic\_to\_tc\_quadratic})
-\[
-15 L^4 + 10436 L^3 - 57766 L^2 + 10436 L + 15 = 16 L^2 (15 u^2 + 2624 u - 2304),
-\]
-whose unique positive root is $u_c = t_c^2 = 16(19\sqrt{19} - 82)/15$ (using $2624^2 + 4 \cdot 15 \cdot 2304 = 1024 \cdot 19^3$, certified in Lean as \texttt{alpha\_c\_and\_tc\_discriminants}). Similarly, eliminating $L$ between $Q(L, \alpha) = 0$ and $\partial_\alpha Q(L, \alpha) = 0$ yields the resultant
+Setting $u = t^2$ via $4 L u = (L - 1)^2$ yields $15 L^4 + 10436 L^3 - 57766 L^2 + 10436 L + 15 = 16 L^2 (15 u^2 + 2624 u - 2304)$ (\texttt{palindromic\_quartic\_to\_tc\_quadratic} in Lean), whose unique positive root is $u_c = t_c^2 = 16(19\sqrt{19} - 82)/15$ (using $2624^2 + 4 \cdot 15 \cdot 2304 = 1024 \cdot 19^3$, \texttt{alpha\_c\_and\_tc\_discriminants}). Eliminating $L$ yields
 \[
 \operatorname{Res}_L\bigl(Q, \partial_\alpha Q\bigr) = 48 \alpha (\alpha + 1)^2 \bigl(15\alpha^4 - 4\alpha^3 - 294\alpha^2 - 4\alpha + 15\bigr) = 0.
 \]
-Setting $w := \alpha + \alpha^{-1} > 2$ for $\alpha \in (0, 1)$ reduces the palindromic quartic to $15w^2 - 4w - 324 = 0$ with discriminant $1024 \cdot 19$ (\texttt{alpha\_c\_and\_tc\_discriminants}), whose unique positive root is $w_+ = (2 + 16\sqrt{19})/15 > 2$; solving $\alpha^2 - w_+ \alpha + 1 = 0$ for the unique root in $(0, 1)$ gives $\alpha_c = (w_+ - \sqrt{w_+^2 - 4})/2 = (1 + 8\sqrt{19} - 4\sqrt{62 + \sqrt{19}})/15$ in \eqref{eq:tc-alphac}.
+Setting $w := \alpha + \alpha^{-1} > 2$ reduces the palindromic quartic to $15w^2 - 4w - 324 = 0$ with discriminant $1024 \cdot 19$ (\texttt{alpha\_c\_and\_tc\_discriminants}), giving $w_+ = (2 + 16\sqrt{19})/15 > 2$ and the unique root $\alpha_c = (w_+ - \sqrt{w_+^2 - 4})/2 = (1 + 8\sqrt{19} - 4\sqrt{62 + \sqrt{19}})/15$ in $(0, 1)$.
 
-For $0 \le t < t_c$, we have $K(A^{(1)}(t), \Omega_a) > \|f_0(A^{(1)}(t))\|$ (directly at $t = 0$ and from $m(L) < 0$ for $0 < t < t_c$). Any function $f$ with $\lvert w_0 \rvert = 1$ is constant on $D_1$ ($w_1 = 0$) and satisfies $\|f(A^{(1)}(t))\| \le \|M_1(1, t)\| = \|f_0(A^{(1)}(t))\| < K(A^{(1)}(t), \Omega_a)$; hence every maximizer has $\lvert w_0 \rvert < 1$ and, by part (a), is a strictly non-constant degree-1 Blaschke product on $D_1$. For $t > t_c$, $m(L) > 0$ implies $P(L, \alpha) = (1 - \alpha) Q(L, \alpha) > 0$ for every $\alpha \in [0, 1)$, so $\|f(A^{(1)}(t))\| \le \|M_1(\alpha, t)\| < \|f_0(A^{(1)}(t))\|$ whenever $\lvert w_0 \rvert < 1$. If $\lvert w_0 \rvert = 1$, then $f_1 \equiv w_0$ ($w_1 = 0$), and $\|f(A^{(1)}(t))\| = \|\left(\begin{smallmatrix} w_0 & t(w_0 - w_2) \\ 0 & w_2 \end{smallmatrix}\right)\| = t + \sqrt{1 + t^2}$ holds if and only if $\lvert w_2 - w_0 \rvert = 2$, i.e., $w_2 = -w_0$ and $f = w_0 f_0$.
+For $0 \le t < t_c$, $K(A^{(1)}(t), \Omega_a) > t + \sqrt{1 + t^2}$, so by the Blaschke necessity lemma above every optimal function has $f|_{D_1}$ equal to a strictly non-constant degree-1 Blaschke product. For $t > t_c$, $m(L) > 0$ implies $P(L, \alpha) = (1 - \alpha) Q(L, \alpha) > 0$ for all $\alpha \in [0, 1)$, so $\|f(A^{(1)}(t))\| < t + \sqrt{1 + t^2}$ whenever $\lvert w_0 \rvert < 1$. If $\lvert w_0 \rvert = 1$, then $w_1 = 0$ and $\|f(A^{(1)}(t))\| = t + \sqrt{1 + t^2}$ holds iff $w_2 = -w_0$, i.e., $f = w_0 f_0$.
 
-\emph{Proof of (ii) (Case 2).} At $\alpha = 0$, $M_2(0, t) = \left(\begin{smallmatrix} 0 & 2 & 2t \\ 0 & 0 & t \\ 0 & 0 & -1 \end{smallmatrix}\right)$, so
+\emph{Proof of (ii) (Case 2).} At $\alpha = 0$, $M_2(0, t)^T M_2(0, t) = \left(\begin{smallmatrix} 0 & 0 & 0 \\ 0 & 4 & 4t \\ 0 & 4t & 5t^2 + 1 \end{smallmatrix}\right)$ has largest eigenvalue $\frac{1}{2}(5(t^2 + 1) + \sqrt{(t^2 + 1)(25t^2 + 9)}) \ge 4 + 5t^2$ (since $(t^2 + 1)(25t^2 + 9) - (3 + 5t^2)^2 = 4t^2 \ge 0$). Comparing with $(t + \sqrt{1 + t^2})^2 = 2t^2 + 1 + 2t\sqrt{1 + t^2}$ gives
 \[
-M_2(0, t)^T M_2(0, t) = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 4 & 4t \\ 0 & 4t & 5t^2 + 1 \end{pmatrix},
+\bigl((4 + 5t^2) - (2t^2 + 1)\bigr)^2 - 4t^2(1 + t^2) = (1 + t^2)(9 + 5t^2) > 0
 \]
-whose largest eigenvalue is $\frac{1}{2}\bigl(5(t^2 + 1) + \sqrt{(t^2 + 1)(25t^2 + 9)}\bigr) \ge 4 + 5t^2$ (since $(t^2 + 1)(25t^2 + 9) - (3 + 5t^2)^2 = 4t^2 \ge 0$). Comparing $4 + 5t^2$ with $(t + \sqrt{1 + t^2})^2 = 2t^2 + 1 + 2t\sqrt{1 + t^2}$ yields
-\[
-\bigl((4 + 5t^2) - (2t^2 + 1)\bigr)^2 - 4t^2(1 + t^2) = 9(1 + t^2)^2 - 4t^2(1 + t^2) = (1 + t^2)(9 + 5t^2) > 0
-\]
-for all $t \ge 0$ (certified in Lean as \texttt{case2\_permanent\_blaschke\_dominance}). This proves \eqref{eq:case2-dom}, showing that no constant function on $D_1$ can attain $K(A^{(2)}(t), \Omega_a)$ for any $t \ge 0$; by part (a), every optimal function is a strictly non-constant degree-1 Blaschke product on $D_1$.
+for all $t \ge 0$ (certified in Lean as \texttt{case2\_permanent\_blaschke\_dominance}), proving \eqref{eq:case2-dom}. By the Blaschke necessity lemma proved above, every optimal function $f \in \cA(\overline{\Omega_a})$ has $f|_{D_1}$ equal to a strictly non-constant degree-1 Blaschke product for every $t \ge 0$.
 
-For the large-$t$ asymptotics, split $M_2(\alpha, t) = t E(\alpha) + F(\alpha)$ with
+For \eqref{eq:case2-asymp}, split $M_2(\alpha, t) = t E(\alpha) + F(\alpha)$ with
 \[
 E(\alpha) := \begin{pmatrix} 0 & 0 & 2(1 - \alpha^2) \\ 0 & 0 & \alpha + 1 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
 F(\alpha) := \begin{pmatrix} \alpha & 2(1 - \alpha^2) & 0 \\ 0 & \alpha & 0 \\ 0 & 0 & -1 \end{pmatrix}.
 \]
-Here $E(\alpha)$ has rank $1$ with $\|E(\alpha)\| = \sqrt{g_2(\alpha)}$, where $g_2(\alpha) := 4(1 - \alpha^2)^2 + (\alpha + 1)^2$, while $\|F(\alpha)\| \le K(A_1, D_1) = 2$ uniformly on $[0, 1]$. By the triangle inequality, $\bigl\lvert \|M_2(\alpha, t)\|/t - \sqrt{g_2(\alpha)} \bigr\rvert \le 2/t$ uniformly for $\alpha \in [0, 1]$ and $t > 0$. Differentiating gives
-\[
-g_2'(\alpha) = 2(\alpha + 1)(8\alpha^2 - 8\alpha + 1),
-\]
-which on $[0, 1]$ vanishes at $\alpha_\infty = (2 - \sqrt{2})/4$ (local maximum) and $(2 + \sqrt{2})/4$ (local minimum). Evaluating $g_2(\alpha_\infty) = (71 + 8\sqrt{2})/16 \approx 5.1446$ (verified by \texttt{case2\_asymptotic\_slope\_identity} in Lean) against the endpoints $g_2(0) = 5$ and $g_2(1) = 4$ shows that $\alpha_\infty$ is the unique global maximizer of $g_2$ on $[0, 1]$, whence $\max_{\alpha \in [0, 1]}\sqrt{g_2(\alpha)} = \sqrt{71 + 8\sqrt{2}}/4 > 2$. Uniform convergence of $\|M_2(\cdot, t)\|/t$ to $\sqrt{g_2}$ on $[0, 1]$ implies both limits in \eqref{eq:case2-asymp}.
+Here $E(\alpha)$ has rank $1$ with $\|E(\alpha)\| = \sqrt{g_2(\alpha)}$, where $g_2(\alpha) := 4(1 - \alpha^2)^2 + (\alpha + 1)^2$, while $\|F(\alpha)\| \le K(A_1, D_1) = 2$ uniformly on $[0, 1]$, so $\bigl\lvert \|M_2(\alpha, t)\|/t - \sqrt{g_2(\alpha)} \bigr\rvert \le 2/t$ uniformly on $[0, 1]$. Differentiating gives $g_2'(\alpha) = 2(\alpha + 1)(8\alpha^2 - 8\alpha + 1)$, whose critical points in $[0, 1]$ are $\alpha_\infty = (2 - \sqrt{2})/4$ and $(2 + \sqrt{2})/4$. Evaluating $g_2(\alpha_\infty) = (71 + 8\sqrt{2})/16 \approx 5.1446$ (verified by \texttt{case2\_asymptotic\_slope\_identity} in Lean) against $g_2(0) = 5$ and $g_2(1) = 4$ shows that $\alpha_\infty$ is the unique global maximizer of $g_2$ on $[0, 1]$, yielding both limits in \eqref{eq:case2-asymp}.
 \end{proof}
 
 \begin{table}[ht]
@@ -630,31 +684,31 @@ $\lim_{t\to\infty} K(A^{(2)}(t), \Omega_a)/t$ & $\dfrac{\sqrt{71 + 8\sqrt{2}}}{4
 \section{Self-Contained Verification Certificates and Lean 4 Mapping}
 \label{app:certificates}
 
-All exact algebraic identities, certified interval evaluations, and numerical values in Tables~\ref{tab:c1}, \ref{tab:delta}, and \ref{tab:phase} are independently reproducible from the companion MIT-licensed repository\footnote{\url{https://github.com/lluiseriksson/crouzeix-disjoint-disks}} across five verification layers:
+All analytic proofs in Theorems~\ref{thm:c1} through \ref{thm:optimal} are self-contained in Sections~\ref{sec:c1} through \ref{sec:optimal}. In addition, all algebraic identities, interval evaluations, and numerical values in Tables~\ref{tab:c1}, \ref{tab:delta}, and \ref{tab:phase} are independently checked in the companion MIT-licensed repository\footnote{\url{https://github.com/lluiseriksson/crouzeix-disjoint-disks}} across five automated layers:
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-\item \textbf{Zero-float exact-$\Q$ and FLINT-Arb certification} (\texttt{verify/verify\_zero\_float.py}): passes an AST audit with $(0, 0, 0)$ floating-point literals, float/complex calls, or floating-point module imports, certifies every algebraic identity in Theorems~\ref{thm:c1} through \ref{thm:optimal} over $\Q$, certifies $h(\theta) = \frac{4}{\pi}\theta - 2\tan(\theta/2) > 0$ on $(0, \pi/2)$ rigorously via derivative sign on $[0, \pi/6]$ and $[\pi/3, \pi/2]$ together with 64-subinterval FLINT-Arb enclosures on $[\pi/6, \pi/3]$, certifies the elliptic integral slopes $S(a)$ via exact Gauss hypergeometric series with rigorous geometric tail bounds, certifies the cubic discriminant $\operatorname{disc}_\alpha(Q(L, \cdot))$ and resultant $\operatorname{Res}_L(Q, \partial_\alpha Q)$ via exact SymPy/$\Q$ arithmetic, and certifies all numerical values in Tables~\ref{tab:c1}, \ref{tab:delta}, and \ref{tab:phase} plus $M(2, 1; 3/4) = 3.10610722522451$ to 80 decimal digits of precision.
-\item \textbf{60-digit \texttt{mpmath} check} (\texttt{verify/hp\_check.py}): independently verifies boundary Cauchy contour integrals for $m = 3$ unequal disjoint disks, $f_{\mathrm{ker}} + g_{\mathrm{ker}}^* = 0$, $\delta(A(a, 0), \Omega_a) = 0$, $S(a)$, $4 \times 4$ sharpness of $M(K_1, K_2; t)$, and the critical constants $(t_c, L_c, \alpha_c, \alpha_\infty, \sqrt{71+8\sqrt{2}}/4)$ to $< 10^{-45}$.
-\item \textbf{Adversarial test suite} (\texttt{tests/test\_adversarial.py}): 22 \texttt{pytest -W error} checks covering $m = 2, 3, 4$ disjoint disks, random $4 \times 4$ operators, complex Caratheodory-Schur domination, phase transition bracketing at $t_c \pm 10^{-3}$, and negative controls (overlapping disks violating Schwarz reflection, $\delta < 0$ transfer branch, coalescing subspaces $\theta \to 0^+$, and Schwarz-Pick derivative violations).
-\item \textbf{Lean 4.36.0 \texttt{Init}-only formalization} (\texttt{lean/DisjointDisksCrouzeix.lean}): compiles cleanly with \texttt{lean -DwarningAsError=true}, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and every theorem audited by \texttt{lean/AuditAxioms.lean} to depend strictly on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$, as catalogued in Table~\ref{tab:lean}.
-\item \textbf{Manuscript constant parity and clean build} (\texttt{verify/check\_tex\_constants.py}): verifies verbatim digit-for-digit parity of all 26 certified constants in Tables~\ref{tab:c1}, \ref{tab:delta}, and \ref{tab:phase} and the text against \texttt{verify/certified\_constants.json}, verifies complete mapping of all 14 Lean declarations in Table~\ref{tab:lean}, and verifies a zero-warning \texttt{pdflatex} compilation.
+\item \textbf{Zero-float exact-$\Q$ and FLINT-Arb certification} (\texttt{verify/verify\_zero\_float.py}): passes an AST audit with $(0, 0, 0)$ floating-point literals, float/complex calls, or floating-point module imports, certifies every algebraic identity in Theorems~\ref{thm:c1} through \ref{thm:optimal} over $\Q$, certifies $h(\theta) = \frac{4}{\pi}\theta - 2\tan(\theta/2) > 0$ on $(0, \pi/2)$ rigorously via derivative sign on $[0, \pi/6]$ and $[\pi/3, \pi/2]$ together with 64-subinterval FLINT-Arb enclosures on $[\pi/6, \pi/3]$, certifies the elliptic integral slopes $S(a)$ via exact Gauss hypergeometric series with rigorous geometric tail bounds, certifies the cubic discriminant $\operatorname{disc}_\alpha(Q(L, \cdot))$ and resultant $\operatorname{Res}_L(Q, \partial_\alpha Q)$ over $\Q$, and certifies all numerical values in Tables~\ref{tab:c1}, \ref{tab:delta}, and \ref{tab:phase} plus $M(2, 1; 3/4) = 3.10610722522451$ to 80 decimal digits.
+\item \textbf{60-digit \texttt{mpmath} check} (\texttt{verify/hp\_check.py}): verifies boundary Cauchy contour integrals for $m = 3$ unequal disjoint disks, $f_{\mathrm{ker}} + g_{\mathrm{ker}}^* = 0$, $\delta_{\mathrm{signed}}(A(a, 0), \Omega_a) = 0$, $S(a)$, $4 \times 4$ sharpness of $M(K_1, K_2; t)$, and the critical constants $(t_c, L_c, \alpha_c, \alpha_\infty, \sqrt{71 + 8\sqrt{2}}/4)$ to $< 10^{-45}$.
+\item \textbf{Adversarial test suite} (\texttt{tests/test\_adversarial.py}): \texttt{pytest -W error} checks covering $m = 2, 3, 4$ disjoint disks, exact excess separation $\delta_{\mathrm{signed}} < \delta_{\mathrm{opt}} < \delta_-$ at $t = 0$, exact coincidence $\delta_{\mathrm{signed}} = \delta_-$ for $t \ge \sqrt{2a + 1}/a$, random $4 \times 4$ operators, $4 \times 4$ upper and $6 \times 6$ lower sharpness, complex Caratheodory-Schur domination, phase transition bracketing at $t_c \pm 10^{-3}$, and negative controls (overlapping disks violating Schwarz reflection, $\delta < 0$ transfer branch, coalescing subspaces $\theta \to 0^+$, and Schwarz-Pick derivative violations).
+\item \textbf{Lean 4.36.0 \texttt{Init}-only algebraic certificates} (\texttt{lean/DisjointDisksCrouzeix.lean}): formalizes the 14 cleared-denominator algebraic and polynomial inequalities supporting Theorems~\ref{thm:c1} through \ref{thm:optimal} (not the surrounding complex-analytic steps), compiles cleanly with \texttt{lean -DwarningAsError=true}, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and every declaration audited by \texttt{lean/AuditAxioms.lean} to depend strictly on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (Table~\ref{tab:lean}).
+\item \textbf{Manuscript constant parity and clean build} (\texttt{verify/check\_tex\_constants.py}): verifies verbatim digit-for-digit parity of all 26 certified constants in Tables~\ref{tab:c1}, \ref{tab:delta}, and \ref{tab:phase} and the text against \texttt{verify/certified\_constants.json}, verifies complete mapping of all 14 Lean declarations in Table~\ref{tab:lean}, and verifies a zero-warning \texttt{pdflatex} build.
 \end{enumerate}
 
 \begin{table}[ht]
 \centering
-\caption{Exact mapping between paper theorems and Lean 4.36.0 \texttt{Init}-only declarations in \texttt{lean/DisjointDisksCrouzeix.lean} (every declaration audited via \texttt{\#print axioms} to depend on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\caption{Exact mapping between supporting algebraic claims and Lean 4.36.0 \texttt{Init}-only declarations in \texttt{lean/DisjointDisksCrouzeix.lean} (every declaration audited via \texttt{\#print axioms} to depend on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
 \label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Paper Result & Lean Declaration (\texttt{DisjointDisksCrouzeix.*}) & Certified Statement \\
+Paper Result & Lean Declaration (\texttt{DisjointDisksCrouzeix.*}) & Certified Algebraic Identity / Inequality \\
 \midrule
 Lemma~\ref{lem:sp-diff}, Thm.~\ref{thm:c1}(b) & \texttt{mobius\_schwarz\_pick\_extremal} & Cleared-denom.\ $(r - u)/(1 - ur) = u$ \\
 Lemma~\ref{lem:sp-diff}, Thm.~\ref{thm:c1}(b) & \texttt{c1\_algebraic\_radical\_identity} & Radical identity $2\rho/(1+\sqrt{1-\rho^2}) = 2p/q$ \\
 Thm.~\ref{thm:c1}(c) & \texttt{two\_disk\_aspect\_ordering} & $r_1(d - r_1) \le r_2(d - r_2)$ for $r_1 \le r_2$ \\
-Thm.~\ref{thm:delta}(a) & \texttt{annihilation\_kernel\_cancellation} & Exact cancellation $f_{\mathrm{ker}} + g_{\mathrm{ker}} = 0$ at $\pm a$ \\
-Thm.~\ref{thm:delta}(a) & \texttt{annihilation\_ratio\_sub\_unity} & Strict sub-unity $2t < t + \sqrt{t^2 + q^2}$ \\
-Thm.~\ref{thm:delta}(b) & \texttt{positive\_shift\_transfer\_dominance} & $2 + \delta \ge 1 + \sqrt{1 + \delta/2}$ for $\delta \ge 0$ \\
+Thm.~\ref{thm:delta}(b) & \texttt{annihilation\_kernel\_cancellation} & Exact cancellation $f_{\mathrm{ker}} + g_{\mathrm{ker}} = 0$ at $\pm a$ \\
+Thm.~\ref{thm:delta}(b) & \texttt{annihilation\_ratio\_sub\_unity} & Strict sub-unity $2t < t + \sqrt{t^2 + q^2}$ \\
+Thm.~\ref{thm:delta}(a)(ii) & \texttt{positive\_shift\_transfer\_dominance} & $2 + \delta \ge 1 + \sqrt{1 + \delta/2}$ for $\delta \ge 0$ \\
 Thm.~\ref{thm:friedrichs}(a) & \texttt{friedrichs\_pencil\_identity} & Exact $2 \times 2$ pencil eigenvalue $M(K_1, K_2; t)$ \\
 Thm.~\ref{thm:friedrichs}(b) & \texttt{jordan\_disk\_spectral\_constant} & $K(A_j, D_j) = K_j$ for $2 \times 2$ Jordan blocks \\
 Thm.~\ref{thm:optimal}(b)(i) & \texttt{secular\_factorization\_P\_eq\_1\_minus\_a\_Q} & Exact factorization $P(L, \alpha) = (1 - \alpha)Q(L, \alpha)$ \\
@@ -667,7 +721,7 @@ Thm.~\ref{thm:optimal}(b)(ii) & \texttt{case2\_asymptotic\_slope\_identity} & $\
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
 
 \bibitem{AIM2016}
 American Institute of Mathematics,
@@ -704,10 +758,20 @@ F.~Deutsch,
 \emph{The angle between subspaces of a Hilbert space},
 in \emph{Approximation Theory, Wavelets and Applications}, NATO ASI Series C \textbf{454}, Kluwer (1995), 107-130.
 
+\bibitem{Garnett2007}
+J.~B.~Garnett,
+\emph{Bounded Analytic Functions}, revised first edition,
+Graduate Texts in Mathematics \textbf{236}, Springer (2007).
+
 \bibitem{Greenbaum2023}
 A.~Greenbaum,
 \emph{Open problems in Crouzeix's conjecture},
 arXiv:2302.05535 (2023).
+
+\bibitem{GW2024}
+A.~Greenbaum and N.~Wellen,
+\emph{Comparison of $K$-spectral set bounds on norms of functions of a matrix or operator},
+Linear Algebra Appl.\ \textbf{694} (2024), 52-77.
 
 \bibitem{Jin2026}
 S.~Jin,

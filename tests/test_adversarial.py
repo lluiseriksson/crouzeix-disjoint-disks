@@ -287,6 +287,68 @@ def test_theorem2_double_layer_excess_and_negative_delta_control() -> None:
     assert (2.0 + delta_neg) < (1.0 + math.sqrt(1.0 + delta_neg / 2.0))
 
 
+def test_theorem2_excess_separation_and_sign_threshold() -> None:
+    a = 2.0
+    c_a = 2.0 * a - math.sqrt(4.0 * a * a - 1.0)
+    thetas = np.linspace(0.0, 2.0 * np.pi, 1024, endpoint=False)
+    dth = 2.0 * np.pi / 1024
+
+    def signed_and_minus(t: float) -> tuple[float, float]:
+        signed = 0.0
+        minus = 0.0
+        for sgn in (-1.0, 1.0):
+            for th in thetas:
+                s = sgn * a + np.exp(1j * th)
+                n = np.exp(1j * th)
+                d1, d2 = s + a, s - a
+                inv_A = np.array([[1.0 / d1, (2.0 * a * t) / (d1 * d2)], [0.0, 1.0 / d2]], dtype=np.complex128)
+                M = (n * inv_A + np.conj(n) * inv_A.conj().T) / (2.0 * np.pi)
+                lmin = float(np.linalg.eigvalsh(M)[0])
+                signed += -lmin * dth
+                if lmin < 0.0:
+                    minus += -lmin * dth
+        return signed, minus
+
+    d_sig0, d_min0 = signed_and_minus(0.0)
+    assert abs(d_sig0) < 1e-12
+    assert abs(d_min0 - (4.0 / math.pi) * math.asin(1.0 / (2.0 * a))) < 1e-5
+    assert 0.0 < 2.0 * c_a < d_min0
+
+    # Above t_0(a) = sqrt(2a+1)/a, lambda_min <= 0 everywhere so delta_signed == delta_minus
+    t0 = math.sqrt(2.0 * a + 1.0) / a
+    d_sig_hi, d_min_hi = signed_and_minus(t0 + 0.05)
+    assert abs(d_sig_hi - d_min_hi) < 1e-12
+
+
+@pytest.mark.parametrize("K1,K2,t", [(2.0, 1.0, 0.75), (1.5, 2.5, 0.4), (2.0, 2.0, 1.25)])
+def test_theorem3_exact_6x6_lower_bound_sharpness(K1: float, K2: float, t: float) -> None:
+    # A_low = A_1 (+) A_2 (+) A_ang(theta) attains max(K_1, K_2, t + sqrt(1+t^2))
+    a = 3.0
+    rng = np.random.default_rng(777)
+    target = max(K1, K2, t + math.sqrt(1.0 + t * t))
+    max_seen = 0.0
+    # Test extremal functions f_1 = (z+a), f_2 = (z-a), and f_0 = 1_{D1} - 1_{D2}
+    for (w0_1, w1_1, w0_2, w1_2) in [
+        (0.0, 1.0, 0.0, 1.0),
+        (1.0, 0.0, -1.0, 0.0),
+    ] + [
+        (
+            r1 := rng.uniform(0.0, 1.0),
+            (1.0 - r1 * r1) * np.exp(1j * rng.uniform(0, 2 * np.pi)),
+            r2 := rng.uniform(0.0, 1.0),
+            (1.0 - r2 * r2) * np.exp(1j * rng.uniform(0, 2 * np.pi)),
+        )
+        for _ in range(30)
+    ]:
+        F1 = np.array([[w0_1, K1 * w1_1], [0.0, w0_1]], dtype=np.complex128)
+        F2 = np.array([[w0_2, K2 * w1_2], [0.0, w0_2]], dtype=np.complex128)
+        Fang = np.array([[w0_1, t * (w0_2 - w0_1)], [0.0, w0_2]], dtype=np.complex128)
+        nrm = max(_spec_norm(F1), _spec_norm(F2), _spec_norm(Fang))
+        assert nrm <= target + 1e-12
+        max_seen = max(max_seen, nrm)
+    assert abs(max_seen - target) < 1e-12
+
+
 # ---------------------------------------------------------------------------
 # Theorem 3: Friedrichs-angle sandwich, 4x4 sharpness, contractive rigidity, negative control
 # ---------------------------------------------------------------------------
