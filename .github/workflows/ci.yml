@@ -1,0 +1,109 @@
+name: Verify All Five Layers
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-and-lean-and-latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-flint mpmath sympy numpy pytest
+
+      - name: Layer (a) Zero-float AST + FLINT-Arb certification
+        run: python verify/verify_zero_float.py
+
+      - name: Layer (b) 60-digit mpmath verification
+        run: python verify/hp_check.py
+
+      - name: Layer (c) Adversarial pytest suite (-W error)
+        run: pytest -v -W error tests/test_adversarial.py
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Layer (d) Lean 4.36.0 Init-only compilation and axiom audit
+        run: |
+          python - <<'PY'
+          import re, subprocess, sys
+          from pathlib import Path
+
+          lean_dir = Path("lean")
+          src = (lean_dir / "DisjointDisksCrouzeix.lean").read_text(encoding="utf-8")
+          for forbidden in ("sorry", "admit", "native_decide", "axiom "):
+              if re.search(rf"\b{re.escape(forbidden.strip())}\b", src):
+                  print(f"FORBIDDEN_LEAN_TOKEN: {forbidden}")
+                  sys.exit(1)
+
+          subprocess.run(
+              ["lean", "-DwarningAsError=true", "-o", "DisjointDisksCrouzeix.olean", "DisjointDisksCrouzeix.lean"],
+              cwd=lean_dir,
+              check=True,
+          )
+          res = subprocess.run(
+              ["lean", "-DwarningAsError=true", "AuditAxioms.lean"],
+              cwd=lean_dir,
+              env={"LEAN_PATH": ".", **__import__("os").environ},
+              capture_output=True,
+              text=True,
+              check=True,
+          )
+          print(res.stdout)
+          lines = [ln.strip() for ln in res.stdout.splitlines() if "depends on axioms:" in ln]
+          assert len(lines) == 14, f"Expected 14 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for ln in lines:
+              m = re.search(r"\[(.*)\]", ln)
+              assert m is not None, f"Could not parse axioms line: {ln}"
+              axioms = {tok.strip() for tok in m.group(1).split(",") if tok.strip()}
+              assert axioms <= allowed, f"Disallowed axioms {axioms - allowed} in: {ln}"
+          print("LEAN_AUDIT_PASS: 14 theorems verified with axioms <= {propext, Quot.sound}")
+          PY
+
+      - name: Install TeX Live for Layer (e)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra
+
+      - name: Layer (e) TeX constant parity and zero-warning pdflatex build
+        run: |
+          python verify/check_tex_constants.py
+          python - <<'PY'
+          import re, subprocess, sys
+          from pathlib import Path
+
+          paper_dir = Path("paper")
+          for pass_num in (1, 2):
+              res = subprocess.run(
+                  ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
+                  cwd=paper_dir,
+                  capture_output=True,
+                  text=True,
+                  check=True,
+              )
+              if pass_num == 2:
+                  bad = [
+                      ln for ln in res.stdout.splitlines()
+                      if re.search(r"Warning|Overfull|Underfull", ln)
+                  ]
+                  if bad:
+                      print("LATEX_WARNINGS_FOUND:")
+                      print("\n".join(bad))
+                      sys.exit(1)
+          print("LATEX_BUILD_PASS: 0 warnings, 0 overfull/underfull boxes.")
+          PY
