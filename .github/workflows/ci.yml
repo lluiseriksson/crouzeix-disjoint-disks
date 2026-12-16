@@ -8,7 +8,7 @@ on:
 
 jobs:
   python-and-lean-and-latex:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -77,8 +77,9 @@ jobs:
 
       - name: Install TeX Live for Layer (e)
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra
 
       - name: Layer (e) TeX constant parity and zero-warning pdflatex build
         run: |
